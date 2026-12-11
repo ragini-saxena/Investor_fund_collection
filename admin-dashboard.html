@@ -35,115 +35,93 @@
       </p>
     </div>
 
-    <!-- Top 5 Metric Cards (Connected to Database) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 mb-8">
-      <!-- Card 1: Total Visitors -->
+    <!-- Top 4 Dual-Metric Blocks (6a-6f Spec) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+      <!-- Block 1: Total registered users -->
       <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
-              TOTAL VISITORS
-            </span>
-            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
-              <polyline points="17 6 23 6 23 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
-            </svg>
-          </div>
-          <div id="adminTotalVisitors" class="text-3xl font-extrabold text-slate-900 tracking-tight mt-3">
-            8,420
-          </div>
-          <div class="text-xs text-slate-500 font-medium mt-1">
-            ↑ 14.5% portal traffic
-          </div>
-        </div>
-        <div class="mt-4 pt-1">
-          <svg class="w-full h-8 overflow-visible" fill="none" viewBox="0 0 160 28">
-            <path d="M0 20 C 18 20, 24 16, 38 18 C 52 20, 60 25, 74 19 C 88 13, 98 16, 114 12 C 130 8, 142 15, 160 6" stroke="#dc2626" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Card 2: Potential Investors -->
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
-              POTENTIAL INVESTORS
-            </span>
-            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-            </svg>
-          </div>
-          <div id="adminPotentialInvestors" class="text-3xl font-extrabold text-slate-900 tracking-tight mt-3">
+          <span class="text-xs font-extrabold tracking-wide text-slate-700 uppercase block">
+            Total registered users
+          </span>
+          <div id="adminTotalRegisteredUsers" class="text-3xl font-black text-[#061C3D] tracking-tight mt-2">
             0
           </div>
         </div>
-        <div class="text-xs text-slate-500 font-medium mt-6">
-          Actually doing investments
+        <!-- 6d: Grey divider line -->
+        <div class="border-t-2 border-dashed border-slate-300 my-4"></div>
+        <div>
+          <span class="text-xs font-bold text-slate-500 block">Portal Traffic &amp; Signups</span>
+          <div class="text-sm font-bold text-slate-800 mt-1"><span id="adminTotalVisitors">8,420</span> visitors</div>
         </div>
       </div>
 
-      <!-- Card 3: Total Signed-up Investors -->
+      <!-- Block 2: Potential investors (top) / Potential investment (bottom green) -->
       <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
-              TOTAL INVESTORS
-            </span>
-            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-          </div>
-          <div id="adminTotalInvestors" class="text-3xl font-extrabold text-slate-900 tracking-tight mt-3">
+          <span class="text-xs font-extrabold tracking-wide text-slate-700 uppercase block">
+            Potential investors
+          </span>
+          <div id="adminPotentialInvestors" class="text-3xl font-black text-[#061C3D] tracking-tight mt-2">
             0
           </div>
         </div>
-        <div class="text-xs text-slate-500 font-medium mt-6">
-          All signed-up users in DB
-        </div>
-      </div>
-
-      <!-- Card 4: Total Funds Received -->
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+        <!-- 6d: Grey divider line -->
+        <div class="border-t-2 border-dashed border-slate-300 my-4"></div>
         <div>
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold tracking-wider text-slate-500 uppercase">
-              TOTAL FUNDS RECEIVED
-            </span>
-            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
-              <polyline points="17 6 23 6 23 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
-            </svg>
-          </div>
-          <div id="adminTotalFunds" class="text-3xl font-extrabold text-slate-900 tracking-tight mt-3">
+          <span class="text-xs font-extrabold tracking-wide text-emerald-700 uppercase block">
+            Potential investment
+          </span>
+          <div id="adminPotentialInvestment" class="text-2xl sm:text-[26px] font-black text-[#16A34A] tracking-tight mt-1.5">
             $0
           </div>
         </div>
-        <div class="text-xs text-slate-500 font-medium mt-6">
-          Overall sum of all investments
-        </div>
       </div>
 
-      <!-- Card 5: Pending Approvals (Queue) -->
-      <div class="bg-white rounded-2xl border border-amber-300 bg-amber-50/30 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+      <!-- Block 3: Total investors (top) / Total funds received (bottom green) -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold tracking-wider text-amber-900 uppercase">
-              PENDING APPROVALS
-            </span>
-            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-          </div>
-          <div id="adminPendingCount" class="text-3xl font-extrabold text-amber-900 tracking-tight mt-3">
+          <span class="text-xs font-extrabold tracking-wide text-slate-700 uppercase block">
+            Total investors
+          </span>
+          <div id="adminTotalInvestors" class="text-3xl font-black text-[#061C3D] tracking-tight mt-2">
             0
           </div>
         </div>
-        <div class="mt-6 flex items-center justify-between">
-          <span id="adminPendingAmount" class="text-xs text-amber-800 font-bold">$0 pending</span>
-          <a href="payments-funds.html" class="text-[11px] font-bold text-amber-900 hover:underline">Review →</a>
+        <!-- 6d: Grey divider line -->
+        <div class="border-t-2 border-dashed border-slate-300 my-4"></div>
+        <div>
+          <span class="text-xs font-extrabold tracking-wide text-emerald-700 uppercase block">
+            Total funds received
+          </span>
+          <span class="text-[11px] font-semibold text-slate-500 block mt-0.5">(completed transfer only)</span>
+          <div id="adminTotalFundsReceived" class="text-2xl sm:text-[26px] font-black text-[#16A34A] tracking-tight mt-1">
+            $0
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 4: Total funds pending (top) / Total investment (bottom green) -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-extrabold tracking-wide text-slate-700 uppercase block">
+            Total funds pending
+          </span>
+          <span class="text-[11px] font-semibold text-slate-500 block mt-0.5">(transfer not completed)</span>
+          <div id="adminTotalFundsPending" class="text-3xl font-black text-amber-800 tracking-tight mt-1.5">
+            $0
+          </div>
+          <a href="payments-funds.html" class="text-[11px] font-bold text-amber-800 hover:underline inline-block mt-1">Review pending transfers →</a>
+        </div>
+        <!-- 6d: Grey divider line -->
+        <div class="border-t-2 border-dashed border-slate-300 my-4"></div>
+        <div>
+          <span class="text-xs font-extrabold tracking-wide text-emerald-700 uppercase block">
+            Total investment
+          </span>
+          <span class="text-[11px] font-semibold text-slate-500 block mt-0.5">(total funds pending + received)</span>
+          <div id="adminTotalInvestment" class="text-2xl sm:text-[26px] font-black text-[#16A34A] tracking-tight mt-1">
+            $0
+          </div>
         </div>
       </div>
     </div>
@@ -260,17 +238,17 @@
       </div>
     </div>
 
-    <!-- Recent Sovereign Allocations & Queue (Connected to Live Database) -->
+    <!-- Recent Sovereign Transfers & Queue (Connected to Live Database) -->
     <div class="mt-8 bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs">
       <div class="p-6 border-b border-slate-100 flex items-center justify-between">
         <div>
           <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
-            Recent Sovereign Allocations &amp; Approval Queue
+            Recent Fund Transfers &amp; Approval Queue
           </h2>
-          <p class="text-xs text-slate-500 mt-0.5">Live database feed synchronized with sovereign escrow records</p>
+          <p class="text-xs text-slate-500 mt-0.5">Live database feed synchronized with sovereign transfer records</p>
         </div>
         <a href="payments-funds.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-bold text-[#061C3D] transition-colors">
-          <span>Open Full Ledger</span>
+          <span>Open Full Transfers Ledger</span>
           <span>↗</span>
         </a>
       </div>
@@ -282,7 +260,7 @@
               <th class="py-3 px-6">Reference ID</th>
               <th class="py-3 px-6">Amount</th>
               <th class="py-3 px-6">Allocated Pool</th>
-              <th class="py-3 px-6">Method</th>
+              <th class="py-3 px-6">Transfer Method</th>
               <th class="py-3 px-6">Status</th>
               <th class="py-3 px-6 text-right">Action</th>
             </tr>
@@ -316,24 +294,30 @@
           const metrics = data.metrics || {};
           const recent = data.recentInvestments || [];
 
-          // Populate Metric Cards from real Database
+          // Populate Metric Cards from real Database (6a-6f Spec)
           if (document.getElementById('adminTotalVisitors')) {
             document.getElementById('adminTotalVisitors').textContent = Number(metrics.totalVisitors || 8420).toLocaleString();
+          }
+          if (document.getElementById('adminTotalRegisteredUsers')) {
+            document.getElementById('adminTotalRegisteredUsers').textContent = Number(metrics.totalRegisteredUsers || 0).toLocaleString();
           }
           if (document.getElementById('adminPotentialInvestors')) {
             document.getElementById('adminPotentialInvestors').textContent = Number(metrics.potentialInvestors || 0).toLocaleString();
           }
+          if (document.getElementById('adminPotentialInvestment')) {
+            document.getElementById('adminPotentialInvestment').textContent = formatMoney(metrics.potentialInvestment || 0);
+          }
           if (document.getElementById('adminTotalInvestors')) {
-            document.getElementById('adminTotalInvestors').textContent = Number(metrics.registeredInvestors || 0).toLocaleString();
+            document.getElementById('adminTotalInvestors').textContent = Number(metrics.totalInvestors || 0).toLocaleString();
           }
-          if (document.getElementById('adminTotalFunds')) {
-            document.getElementById('adminTotalFunds').textContent = formatMoney(metrics.totalFundsReceived || 0);
+          if (document.getElementById('adminTotalFundsPending')) {
+            document.getElementById('adminTotalFundsPending').textContent = formatMoney(metrics.totalFundsPending || 0);
           }
-          if (document.getElementById('adminPendingCount')) {
-            document.getElementById('adminPendingCount').textContent = Number(metrics.pendingApprovalsCount || 0);
+          if (document.getElementById('adminTotalFundsReceived')) {
+            document.getElementById('adminTotalFundsReceived').textContent = formatMoney(metrics.totalFundsReceived || 0);
           }
-          if (document.getElementById('adminPendingAmount')) {
-            document.getElementById('adminPendingAmount').textContent = `${formatMoney(metrics.pendingFunds || 0)} pending`;
+          if (document.getElementById('adminTotalInvestment')) {
+            document.getElementById('adminTotalInvestment').textContent = formatMoney(metrics.totalInvestment || 0);
           }
 
           // Populate Recent Allocations Table

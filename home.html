@@ -1,433 +1,589 @@
-<!-- 
-    Investors Funds Collection S.A. - Clean Standalone HTML5 Page
-    Pure semantic HTML with Tailwind CSS
--->
 <!DOCTYPE html>
-
 <html class="scroll-smooth" lang="en">
-
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>Investors Funds Collection S.A. | Invest in the Future of Haiti</title>
-  <!-- Plus Jakarta Sans Font -->
+  <title>Investment Funds Collection S.A. | Official Statement &amp; Proposal</title>
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap"
-    rel="stylesheet" />
-  <!-- Tailwind CSS Runtime -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style>
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
-  </style>
-  <style id="ifc-language-toolbar">
-    .ifc-language-toolbar {
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      padding: 6px 8px;
-      background: rgba(255, 255, 255, .96);
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(6, 28, 61, .10);
+
+    /* Tier box RGB(189, 249, 220) */
+    .ifc-tier-box {
+      background-color: rgb(189, 249, 220);
+      border: 2px solid #86efac;
+      transition: all 0.16s ease;
     }
 
-    .ifc-language-option {
-      width: 82px;
-      min-width: 82px;
-      border: 1px solid #dbe3ee;
-      background: #fff;
-      color: #475569;
-      border-radius: 8px;
-      padding: 6px 7px 7px;
+    .ifc-tier-box:hover {
+      border-color: #059669;
+      box-shadow: 0 4px 12px rgba(6, 28, 61, 0.08);
+    }
+
+    .ifc-tier-box.is-selected {
+      border-color: #061C3D;
+      box-shadow: 0 0 0 2px rgba(6, 28, 61, 0.18);
+    }
+
+    /* Checkmark box: light grey check when unselected, white check on dark box when selected (Q4) */
+    .ifc-check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background-color: #ffffff;
+      border: 2px solid #94a3b8;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .ifc-check-box svg {
+      color: #cbd5e1; /* light grey checkmark when unselected */
+      transition: color 0.15s ease;
+    }
+
+    .ifc-tier-box.is-selected .ifc-check-box {
+      background-color: #061C3D;
+      border-color: #061C3D;
+    }
+
+    .ifc-tier-box.is-selected .ifc-check-box svg {
+      color: #ffffff; /* white checkmark when selected */
+    }
+
+    /* Darker hold-to-repeat stepper arrows */
+    .ifc-arrow-btn {
+      background-color: #334155;
+      color: #ffffff;
+      border-radius: 5px;
+      width: 24px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
-      font: 700 11px/1.1 Arial, sans-serif;
+      user-select: none;
+      transition: background-color 0.12s ease;
     }
 
-    .ifc-language-option:hover {
-      background: #eef5ff;
-      border-color: #8fb5e8;
-      color: #061c3d;
-      transform: translateY(-1px);
+    .ifc-arrow-btn:hover {
+      background-color: #0f172a;
     }
 
-    .ifc-language-option.is-selected {
-      background: #061c3d;
-      border-color: #061c3d;
-      color: #fff;
-    }
-
-    .ifc-flag {
-      width: 34px;
-      height: 24px;
-      border-radius: 3px;
-      overflow: hidden;
-      display: block;
-      position: relative;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
-    }
-
-    .ifc-flag.ht {
-      background: linear-gradient(to bottom, #0038a8 0 50%, #d21034 50% 100%);
-    }
-
-    .ifc-flag.fr {
-      background: linear-gradient(to right, #0055a4 0 33.33%, #fff 33.33% 66.66%, #ef4135 66.66% 100%);
-    }
-
-    .ifc-flag.us {
-      background: repeating-linear-gradient(to bottom, #b22234 0 9%, #fff 9% 18%);
-    }
-
-    .ifc-flag.us:before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 48%;
-      height: 54%;
-      background: #3c3b6e;
-    }
-
-    .ifc-flag.us:after {
-      content: "";
-      position: absolute;
-      left: 5px;
-      top: 3px;
-      width: 2px;
-      height: 2px;
-      background: #fff;
-      box-shadow:
-        6px 0 #fff, 12px 0 #fff, 18px 0 #fff,
-        3px 4px #fff, 9px 4px #fff, 15px 4px #fff,
-        21px 4px #fff, 6px 8px #fff, 12px 8px #fff, 18px 8px #fff;
-    }
-
-    @media(max-width:700px) {
-      .ifc-language-toolbar {
-        gap: 5px;
-        padding: 5px
-      }
-
-      .ifc-language-option {
-        width: 68px;
-        min-width: 68px
-      }
+    .ifc-arrow-btn:active {
+      background-color: #D92534;
     }
   </style>
 </head>
+<body class="min-h-screen bg-[#F8FAFC] font-sans text-slate-900 antialiased flex flex-col selection:bg-[#D92534] selection:text-white">
 
-<body class="min-h-screen bg-white font-sans text-slate-900 antialiased selection:bg-[#D92534] selection:text-white">
-  <div class="min-h-screen bg-white font-sans text-slate-900 antialiased selection:bg-red-500 selection:text-white">
-    <!-- Top Navigation Header -->
-    <div data-include="header"></div>
-    <!-- SECTION 1: HERO SECTION -->
-    <section class="relative bg-[#061C3D] text-white overflow-hidden py-12 sm:py-16 lg:py-20" id="home">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Same div: Left half screen (50%) & Right half space (50%) side-by-side -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-12 items-center">
-          <!-- Left Column Content: Exactly Half Space (50%) -->
-          <div class="flex flex-col items-start justify-center pr-0 sm:pr-4 lg:pr-8 w-full">
-            <span
-              class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#102A54] text-[#FF4D5E] border border-[#FF4D5E]/25 mb-6 sm:mb-8 shadow-xs">
-              EMPOWERING HAITIAN DEVELOPMENT
-            </span>
-            <h1
-              class="text-3xl sm:text-4xl lg:text-5xl xl:text-[54px] font-black tracking-tight leading-[1.12] mb-5 text-white">
-              Invest in the Future of Haiti
-            </h1>
-            <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl mb-8 font-normal">
-              Investors Funds Collection bridges the gap between capital and high-yielding local opportunities. Simple,
-              secure, and fully transparent short-term asset growth.
-            </p>
-            <div class="flex flex-wrap items-center gap-3.5 sm:gap-4 w-full sm:w-auto">
-              <button
-                id="ifcBecomeInvestorButton"
-                class="w-full sm:w-auto px-6 sm:px-7 py-3 sm:py-3.5 bg-[#D92534] hover:bg-[#B91C1C] text-white font-bold text-sm sm:text-base rounded-lg transition-all shadow-md hover:shadow-lg text-center"
-                onclick="window.location.href='register (2).html'" type="button">
-                Become an Investor
-              </button>
-              <a class="w-full sm:w-auto px-6 sm:px-7 py-3 sm:py-3.5 bg-[#061C3D] border border-[#23426F] hover:bg-[#0C2A56] text-white font-semibold text-sm sm:text-base rounded-lg transition-all text-center"
-                href="#secure-pathways">
-                Learn More
-              </a>
-            </div>
-          </div>
-          <div class="w-full flex items-center justify-center">
-            <div
-              class="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-[#0A234A] aspect-[4/3] sm:aspect-[16/11] lg:h-[420px]">
-              <img alt="Investors Funds Development Project in Haiti" class="w-full h-full object-cover object-center"
-                src="images/image%201.png" />
-              <div
-                class="absolute inset-0 bg-gradient-to-t from-[#061C3D]/30 via-transparent to-transparent pointer-events-none">
+  <!-- Shared Top Navigation Toolbar -->
+  <div data-include="header"></div>
+
+  <!-- Compact Deep Blue Hero Banner for Photo + Haitian Flag (Original Size & Matching Proportions) -->
+  <section class="bg-[#061C3D] text-white py-5 sm:py-6 border-b-4 border-[#D92534]" id="home">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-center gap-6 lg:gap-10">
+        <!-- Original Size Photo Frame -->
+        <div class="rounded-xl overflow-hidden shadow-lg border-2 border-white/25 bg-[#0A234A] shrink-0">
+          <img alt="Investment Funds Collection Photo" src="images/image%201.png" class="h-[180px] sm:h-[210px] w-auto object-contain block" />
+        </div>
+
+        <!-- Matching Haiti Map / Flag Display -->
+        <div class="rounded-xl overflow-hidden shadow-lg border-2 border-white/25 bg-[#0A234A] shrink-0 flex items-center justify-center">
+          <div class="h-[180px] sm:h-[210px] w-[280px] sm:w-[330px] flex flex-col overflow-hidden relative">
+            <!-- Bicolor Haitian Flag Banner with Emblem -->
+            <div class="h-1/2 w-full bg-[#0038A8]"></div>
+            <div class="h-1/2 w-full bg-[#D21034]"></div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <div class="bg-white/95 rounded-lg px-4 py-2.5 shadow-md border border-slate-200 text-center">
+                <div class="text-[11px] font-black tracking-widest uppercase text-[#0038A8]">RÉPUBLIQUE D'HAÏTI</div>
+                <div class="text-xs font-extrabold text-[#061C3D] mt-0.5">L'Union Fait La Force</div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
-    <!-- SECTION 2: SECURE PATHWAYS (4 Feature Cards) -->
-    <section class="py-20 sm:py-24 bg-white" id="secure-pathways">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center w-full mx-auto mb-14 sm:mb-16 px-2">
-          <span class="text-[#D92534] font-bold text-xs sm:text-sm tracking-widest uppercase block mb-3">
-            SECURE PATHWAYS
-          </span>
-          <h2
-            class="text-[#061C3D] font-extrabold text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[42px] tracking-tight leading-tight whitespace-nowrap">
-            Structured for Maximum Security &amp; Transparency
-          </h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          <div
-            class="bg-white rounded-2xl p-7 border border-slate-100 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-start">
-            <div
-              class="w-12 h-12 rounded-xl bg-[#EBF3FC] text-[#1E56A0] flex items-center justify-center mb-6 shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-                <path
-                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-              </svg>
-            </div>
-            <h3 class="text-[#061C3D] font-bold text-lg mb-3 leading-snug">
-              Investment Opportunity
-            </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              Gain secure, short-term high yields backed by robust diversified portfolios in agriculture, manufacturing,
-              and real estate imports.
+    </div>
+  </section>
+
+  <!-- MAIN TWO-COLUMN CONTENT: Left (Official Statement) + Right (7-Tier Proposal & Profile) -->
+  <main class="flex-1 py-8 sm:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- LEFT COLUMN: Message from G. P. / Official Statement -->
+        <article class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 lg:p-9">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-5">
+            <span class="text-sm sm:text-base font-extrabold text-[#061C3D]">Message from G. P.</span>
+            <span class="text-sm sm:text-base font-extrabold text-[#D92534] uppercase tracking-wide">Official statement</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-black text-center text-[#061C3D] tracking-tight mb-6">
+            “The Final Battle”
+          </h1>
+
+          <div class="space-y-4 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
+            <p class="font-semibold text-slate-900">
+              Dear brothers and sisters of the Diaspora, I have something very important to share with you.
+            </p>
+            <p>
+              First, I must tell you that I really appreciate the enthusiasm and the positive energy that I have received from you and everywhere I went around the homeland since I put my foot on the ground when I returned to the country in 2023. I also thank you for the trust and confidence you have placed in me and especially for the interest that you all show in the revolution to liberate the country.
+            </p>
+            <p>
+              We all know the government have always kept you out of the political process of the country because they are afraid of the knowledge and the financial power you have but it cannot continue like this and that needs to be changed because we are all Haitians and it doesn’t matter where we live.
+            </p>
+            <p>
+              The country is experiencing the worst that it has ever seen since its independence because of bad governance by corrupted politicians that are motivated by greed and personal interest.
+            </p>
+            <p>
+              Although the political situation has changed considerably during the past few years but every concern patriot citizens agree that something needs to be done and they are willing to exercise their civic duty to help liberate the country from this vicious cycle. In order to reach that goal, everyone must assume their responsibility and be willing to invest in the revolution and I will take care of the rest. You can leave the hard work to me and I can handle it because I have done it before and I can do it again but this time I cannot do it alone, I need your support because we are stronger together.
+            </p>
+            <p>
+              You can support the revolution without leaving the comfort of your home by making a small financial investment in the <strong>Final Battle</strong> which is urgently needed to help our courageous patriots men and women who are making sacrifices for the country.
+            </p>
+            <p>
+              Your investment will be a short-term loan to the country that we all love and dream of every day. You can invest any amount you wish because this loan will be secured and guaranteed by the government which will assume the responsibility to return the total amount invested back to each investor within 3 months (90 days).
+            </p>
+            <p>
+              No cost is too great to restore Haiti's sovereignty, peace, stability, prosperity, justice and security so normal life can resume around the country so the Diaspora can come home again whenever they want as before to help rebuild and develop the country.
+            </p>
+            <p>
+              My fellow citizens - brothers and sisters - we are closer than ever and the end of this nightmare for all Haitians is near. Now is your time to act and I am asking everyone of you in the Diaspora to get involved and participate in the <strong>Final Battle</strong> that is guaranteed to liberate and free the country once and for all. Let's work together as a team so I can deliver on my promises and this will be the best return you can ever received for such a small investment.
+            </p>
+            <p>
+              I will keep in touch with you here on this website.
+            </p>
+            <p>
+              Remember, you are very important to me and I appreciate your effort and support.
+            </p>
+            <p>
+              Your country will be proud of each and every one of you.
             </p>
           </div>
-          <div
-            class="bg-white rounded-2xl p-7 border border-slate-100 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-start">
-            <div
-              class="w-12 h-12 rounded-xl bg-[#EBF3FC] text-[#1E56A0] flex items-center justify-center mb-6 shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-                <path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" stroke-linecap="round"
-                  stroke-linejoin="round" stroke-width="2"></path>
-              </svg>
-            </div>
-            <h3 class="text-[#061C3D] font-bold text-lg mb-3 leading-snug">
-              How It Works
-            </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              Deposit directly into vetted collection pools. Funds are pooled to finance local trade, producing rapid
-              turnaround and low default risk.
-            </p>
+
+          <!-- 6 Colored Ancestral Statements -->
+          <div class="mt-7 pt-5 border-t border-slate-200 space-y-1.5 text-base sm:text-lg font-extrabold tracking-tight">
+            <p class="text-[#0038A8]">L'union fait la force,</p>
+            <p class="text-[#D21034]">Dans nos rangs point de traitre,</p>
+            <p class="text-[#061C3D]">Liberte ou la mort,</p>
+            <p class="text-[#047857]">Vivre libre ou mourir,</p>
+            <p class="text-[#1D4ED8]">Vive la revolution,</p>
+            <p class="text-[#D21034]">Vive Haiti,</p>
           </div>
-          <div
-            class="bg-white rounded-2xl p-7 border border-slate-100 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-start">
-            <div
-              class="w-12 h-12 rounded-xl bg-[#EBF3FC] text-[#1E56A0] flex items-center justify-center mb-6 shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-                <path
-                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
-                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-              </svg>
-            </div>
-            <h3 class="text-[#061C3D] font-bold text-lg mb-3 leading-snug">
-              Investment Process
-            </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              Open your account in 3 steps: Identity check, Choose secure pool tier, Sign backed digital covenant. Ready
-              in under 24 hours.
-            </p>
+
+          <div class="mt-6 text-slate-900 font-bold text-sm sm:text-base space-y-1">
+            <p>Thank you.</p>
+            <p class="text-lg font-black text-[#061C3D]">G. P.</p>
           </div>
-          <div
-            class="bg-white rounded-2xl p-7 border border-slate-100 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-start">
-            <div
-              class="w-12 h-12 rounded-xl bg-[#EBF3FC] text-[#1E56A0] flex items-center justify-center mb-6 shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-                <path
-                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-              </svg>
-            </div>
-            <h3 class="text-[#061C3D] font-bold text-lg mb-3 leading-snug">
-              Contact Information
-            </h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              Our localized support is available via WhatsApp, phone, and secure messaging. Reach us directly in
-              Port-au-Prince or online.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- SECTION 3: BRIDGING COMMUNITIES (Key Metrics & Haitian Growth) -->
-    <section class="py-16 sm:py-20 bg-[#F9FBFE] border-y border-slate-100" id="about">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-12 items-start">
-          <!-- Left half space empty -->
-          <div aria-hidden="true" class="hidden sm:block"></div>
-          <!-- Right half space with content -->
-          <div class="w-full flex flex-col items-start pl-0 sm:pl-4 lg:pl-8">
-            <span class="text-[#D92534] font-bold text-xs sm:text-sm tracking-widest uppercase block mb-3">
-              BRIDGING COMMUNITIES
-            </span>
-            <h2
-              class="text-[#061C3D] font-extrabold text-2xl sm:text-3xl lg:text-4xl xl:text-[42px] tracking-tight leading-tight mb-6">
-              Backed by Haitian Capital, Focused on Haitian Growth
+        </article>
+
+        <!-- RIGHT COLUMN: Investment Commitment Details, 7 Tiers & Profile Registration -->
+        <section class="lg:col-span-6 space-y-6" id="proposal">
+          <!-- Commitment Details Card -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+            <h2 class="text-xl font-extrabold text-[#061C3D] mb-4">
+              Investment commitment details
             </h2>
-            <p class="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed mb-10">
-              Whether you reside in Haiti or in the Diaspora (USA, Canada, France), we offer a secure framework under
-              which local entrepreneurs receive funding and you secure premium fixed-returns. No middlemen. Direct
-              community empowerment.
-            </p>
-            <div class="flex flex-wrap items-center gap-10 sm:gap-16 pt-2">
+            <ul class="space-y-2.5 text-sm text-slate-700 list-disc pl-5 leading-relaxed">
+              <li>Select the amount you wish to invest.</li>
+              <li>Complete the investor profile.</li>
+              <li>You don't need to make any transfer or send any money yet at this time.</li>
+              <li>
+                When you are done, click the tab <strong>“Submit Investment Proposal”</strong> located at the bottom of the page to submit the selected investment and you will receive a confirmation receipt with your ID number by Email or WhatsApp to be used when logging in. You can login at any time to view your investment portfolio, access your profile, make changes and stay informed by checking the <strong>“Investors News”</strong> section for updates.
+              </li>
+              <li>We will contact you within 48 hours by email or WhatsApp to complete the investment.</li>
+            </ul>
+          </div>
+
+          <!-- Registration & 7-Tier Proposal Card -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8" id="proposalFormCard">
+            <form id="homeProposalForm" class="space-y-6" novalidate>
+              <!-- 7-Tier Selection -->
               <div>
-                <div class="text-[#061C3D] font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight mb-2">
-                  12-15%
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-lg font-extrabold text-[#061C3D]">Select your investment tier</h3>
+                  <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">USD</span>
                 </div>
-                <div class="text-slate-700 font-semibold text-sm sm:text-base">
-                  Expected Annual Return
+
+                <div class="space-y-2.5" id="tierList">
+                  <!-- Rendered dynamically by JS for exact 7 tiers with checkboxes & hold-to-repeat darker arrows -->
                 </div>
               </div>
+
+              <!-- Investor Profile Information -->
+              <div class="pt-4 border-t border-slate-200 space-y-4">
+                <h3 class="text-lg font-extrabold text-[#061C3D]">Investor Profile Information</h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5" for="propFirstName">First Name</label>
+                    <input id="propFirstName" type="text" required placeholder="e.g. Jean" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFC] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20 focus:border-[#061C3D]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5" for="propLastName">Last Name</label>
+                    <input id="propLastName" type="text" required placeholder="e.g. Dupuy" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFC] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20 focus:border-[#061C3D]" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5" for="propEmail">Email Address</label>
+                  <input id="propEmail" type="email" required placeholder="e.g. jean.dupuy@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFC] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20 focus:border-[#061C3D]" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5" for="propWhatsapp">WhatsApp Number</label>
+                    <input id="propWhatsapp" type="tel" required placeholder="e.g. +509 3700 0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFC] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20 focus:border-[#061C3D]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5" for="propPhone">Phone Number (Optional)</label>
+                    <input id="propPhone" type="tel" placeholder="e.g. +1 (305) 555-0199" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFC] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20 focus:border-[#061C3D]" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ready to submit Investment Proposal Summary -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <div class="text-sm font-extrabold text-[#061C3D]">Ready to submit Investment Proposal</div>
+                <p class="text-xs text-slate-600" id="commitmentSummaryText">
+                  Your commitment will be logged once you select an investment tier and complete your investor profile.
+                </p>
+              </div>
+
+              <!-- Submit Investment Proposal Button (Red or Blue; disabled look until tier selected) -->
               <div>
-                <div class="text-[#061C3D] font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight mb-2">
-                  3-6 Mo
-                </div>
-                <div class="text-slate-700 font-semibold text-sm sm:text-base">
-                  Flexible Capital Lockup
-                </div>
+                <button id="submitProposalBtn" type="submit" aria-disabled="true"
+                  class="w-full py-3.5 px-6 rounded-xl bg-slate-300 text-slate-500 font-extrabold text-sm sm:text-base tracking-wide shadow-sm transition-all cursor-not-allowed flex items-center justify-center gap-2">
+                  <span>Submit Investment Proposal</span>
+                </button>
+                <!-- Validation warnings below button (Items 1(v), 1(x), Q6) -->
+                <p id="proposalSelectionWarning" class="hidden mt-2 text-xs sm:text-sm font-bold text-[#D92534] text-center" role="alert">
+                  Make an investment selection to continue
+                </p>
+                <p id="proposalLanguageWarning" class="hidden mt-1.5 text-xs sm:text-sm font-bold text-[#D92534] text-center" role="alert">
+                  Select a preferred language on the toolbar to continue
+                </p>
+                <p id="proposalApiError" class="hidden mt-2 text-xs sm:text-sm font-bold text-[#D92534] bg-red-50 border border-red-200 rounded-xl p-3 text-center" role="alert"></p>
+              </div>
+            </form>
+
+            <!-- Proposal Confirmation State (after successful submit) -->
+            <div id="proposalSuccessCard" class="hidden space-y-5 text-center py-2">
+              <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+              <h3 class="text-2xl font-extrabold text-[#061C3D]">Investment Proposal Submitted!</h3>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Please save your Investor ID below. A confirmation receipt has been prepared for your Email and WhatsApp.
+              </p>
+              <div class="p-4 rounded-xl bg-[#F0F4F9] border border-blue-200">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">YOUR INVESTOR ID</div>
+                <div id="createdInvestorId" class="text-3xl font-black text-[#D92534] tracking-wider">IFC-1000-HT</div>
+                <div id="createdProposalAmount" class="text-sm font-bold text-[#061C3D] mt-2">Selected Commitment: $0 USD</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <a href="investor dashboard.html" class="py-3 px-4 rounded-xl bg-[#061C3D] hover:bg-[#0B254E] text-white font-bold text-sm transition-colors">
+                  Go to Dashboard
+                </a>
+                <a href="payment 1.html" class="py-3 px-4 rounded-xl bg-[#D92534] hover:bg-[#B91C1C] text-white font-bold text-sm transition-colors">
+                  Make Investment Now
+                </a>
               </div>
             </div>
           </div>
-        </div>
+        </section>
+
       </div>
-    </section>
-    <!-- SECTION 4: STAY INFORMED & LATEST INVESTOR ANNOUNCEMENTS -->
-    <section class="py-20 sm:py-24 bg-white" id="news">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
-          <div>
-            <span class="text-[#D92534] font-bold text-xs sm:text-sm tracking-widest uppercase block mb-3">
-              STAY INFORMED
-            </span>
-            <h2 class="text-[#061C3D] font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight">
-              Latest Investor Announcements
-            </h2>
-          </div>
-          <a class="inline-flex items-center gap-2 text-[#061C3D] hover:text-[#D92534] font-bold text-sm tracking-wide transition-colors group"
-            href="#all-news">
-            <span>View All News</span>
-            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none"
-              stroke="currentColor" viewbox="0 0 24 24">
-              <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-            </svg>
-          </a>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          <article
-            class="bg-white rounded-2xl p-7 border border-slate-100 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-            <div>
-              <time class="text-[#D92534] font-bold text-xs uppercase tracking-wide block mb-3" datetime="2025-10-12">
-                Oct 12, 2025
-              </time>
-              <h3 class="text-[#061C3D] font-bold text-lg sm:text-xl leading-snug mb-3">
-                Expansion of Port-au-Prince Logistic Fund
-              </h3>
-              <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                We have opened Phase 3 funding for the crucial maritime logistical hub. Targeting a steady 12% APR
-                short-term maturity yield.
-              </p>
-            </div>
-            <a class="text-[#061C3D] hover:text-[#D92534] font-bold text-sm inline-flex items-center gap-1.5 transition-colors"
-              href="#news-1">
-              <span>Read More</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-          <article
-            class="bg-white rounded-2xl p-7 border border-slate-100 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-            <div>
-              <time class="text-[#D92534] font-bold text-xs uppercase tracking-wide block mb-3" datetime="2025-09-28">
-                Sep 28, 2025
-              </time>
-              <h3 class="text-[#061C3D] font-bold text-lg sm:text-xl leading-snug mb-3">
-                Introducing Agricultural Crop Pool Partners
-              </h3>
-              <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                Support local cocoa and coffee smallholders with secured cash flows. Insured return guarantees now open
-                for foreign backers.
-              </p>
-            </div>
-            <a class="text-[#061C3D] hover:text-[#D92534] font-bold text-sm inline-flex items-center gap-1.5 transition-colors"
-              href="#news-2">
-              <span>Read More</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-          <article
-            class="bg-white rounded-2xl p-7 border border-slate-100 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-            <div>
-              <time class="text-[#D92534] font-bold text-xs uppercase tracking-wide block mb-3" datetime="2025-09-15">
-                Sep 15, 2025
-              </time>
-              <h3 class="text-[#061C3D] font-bold text-lg sm:text-xl leading-snug mb-3">
-                Haitian Diaspora Funding Surpasses Milestones
-              </h3>
-              <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                Over $4.5M USD gathered in direct community investments since Q1. Thank you to our backers in Miami,
-                Boston, and Montreal.
-              </p>
-            </div>
-            <a class="text-[#061C3D] hover:text-[#D92534] font-bold text-sm inline-flex items-center gap-1.5 transition-colors"
-              href="#news-3">
-              <span>Read More</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-    <div data-include="footer"></div>
-  </div>
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <div data-include="footer"></div>
+
   <script src="js/include.js"></script>
   <script src="js/translations.js"></script>
   <script>
-    document.addEventListener('click', function (e) {
-      const el = e.target.closest('a,button');
-      if (!el) return;
-      const text = (el.innerText || '').trim().replace(/\s+/g, ' ').toLowerCase();
-      const routes = {
-        'home': 'home.html', 'news': 'news.html', 'news & updates': 'news.html',
-        'about': 'home.html#about', 'about us': 'home.html#about', 'about information': 'home.html#about',
-        'contact': 'contact.html', 'contact us': 'contact.html',
-        'investor login': 'login investor.html', 'log in': 'login investor.html',
-        'dashboard': 'investor dashboard.html', 'my profile': 'investor profile.html',
-        'make investment': 'payment 1.html', 'new investment': 'payment 1.html',
-        'go to dashboard': 'investor dashboard.html', 'go to profile dashboard': 'investor profile.html',
-        'logout': 'login investor.html', 'register': 'register (2).html', 'signup': 'signup.html',
-        'admin dashboard': 'admin-dashboard.html', 'potential investors': 'admin-potential-investors.html',
-        'investors': 'admin-registered-investors.html', 'registered investors': 'admin-registered-investors.html',
-        'payments/funds': 'payments-funds.html', 'messages': 'contact-messaging.html',
-        'back to investors list': 'admin-registered-investors.html',
-        'payment receipt': 'payment receipt.html', 'receipt': 'payment receipt.html',
-        'payment received': 'payment-received.html', 'view all messages': 'contact-messaging.html'
-      };
-      if (routes[text] && (el.tagName === 'BUTTON' || el.getAttribute('href') === '#' || !el.getAttribute('href'))) {
-        e.preventDefault(); window.location.href = routes[text];
-      }
-    });
-  </script>
-  <script id="ifc-stable-navigation">
     (function () {
-      document.addEventListener('click', function (e) {
-        const el = e.target.closest('a,button'); if (!el) return;
-        if (el.hasAttribute('data-ifc-lang')) return;
-        const r = el.getAttribute('data-ifc-route');
-        if (r) { e.preventDefault(); window.location.href = r; }
+      'use strict';
+
+      const API_BASE_URL = window.IFC_API_BASE_URL || 'http://localhost:4000/api/v1/investors';
+
+      const TIERS = [
+        { tier: 1, label: '$10 - $200', min: 10, max: 200, defaultAmount: 100, step: 10 },
+        { tier: 2, label: '$220 - $500', min: 220, max: 500, defaultAmount: 350, step: 20 },
+        { tier: 3, label: '$520 - $1,000', min: 520, max: 1000, defaultAmount: 750, step: 25 },
+        { tier: 4, label: '$1,020 - $1,500', min: 1020, max: 1500, defaultAmount: 1250, step: 50 },
+        { tier: 5, label: '$1,520 - $3,000', min: 1520, max: 3000, defaultAmount: 2000, step: 100 },
+        { tier: 6, label: '$3,020 - $5,000', min: 3020, max: 5000, defaultAmount: 4000, step: 100 },
+        { tier: 7, label: 'Custom amount', min: 10, max: 999999999, defaultAmount: 5500, step: 100, isCustom: true }
+      ];
+
+      let selectedTierIndex = null; // Starts unselected per Q6 & 1(x)
+      const tierAmounts = TIERS.map(t => t.defaultAmount);
+
+      const tierListEl = document.getElementById('tierList');
+      const submitBtn = document.getElementById('submitProposalBtn');
+      const selectionWarnEl = document.getElementById('proposalSelectionWarning');
+      const langWarnEl = document.getElementById('proposalLanguageWarning');
+      const apiErrorEl = document.getElementById('proposalApiError');
+      const summaryTextEl = document.getElementById('commitmentSummaryText');
+
+      const fmtUSD = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+
+      function updateSubmitState() {
+        const hasSelection = selectedTierIndex !== null;
+        if (hasSelection) {
+          submitBtn.setAttribute('aria-disabled', 'false');
+          submitBtn.className = 'w-full py-3.5 px-6 rounded-xl bg-[#D92534] hover:bg-[#B91C1C] active:scale-[0.99] text-white font-extrabold text-sm sm:text-base tracking-wide shadow-md transition-all cursor-pointer flex items-center justify-center gap-2';
+          selectionWarnEl.classList.add('hidden');
+          const t = TIERS[selectedTierIndex];
+          const amt = tierAmounts[selectedTierIndex];
+          summaryTextEl.innerHTML = `Your commitment will reserve <strong>${fmtUSD(amt)} USD</strong> (${t.label}) in your profile. No transfer is required yet.`;
+        } else {
+          submitBtn.setAttribute('aria-disabled', 'true');
+          submitBtn.className = 'w-full py-3.5 px-6 rounded-xl bg-slate-300 text-slate-600 font-extrabold text-sm sm:text-base tracking-wide shadow-xs transition-all cursor-not-allowed flex items-center justify-center gap-2';
+          summaryTextEl.textContent = 'Your commitment will be logged once you select an investment tier and complete your investor profile.';
+        }
+      }
+
+      // Hold-to-repeat helper for darker arrows (Requirement 1r)
+      let holdTimer = null;
+      let holdInterval = null;
+
+      function stopHoldRepeat() {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
+      }
+
+      function adjustTierAmount(idx, delta) {
+        const tier = TIERS[idx];
+        let next = Number(tierAmounts[idx]) + delta * tier.step;
+        if (next < tier.min) next = tier.min;
+        if (next > tier.max) next = tier.max;
+        tierAmounts[idx] = next;
+
+        selectedTierIndex = idx;
+        renderTiers();
+        updateSubmitState();
+      }
+
+      function bindHoldArrow(btn, idx, delta) {
+        const start = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          adjustTierAmount(idx, delta);
+          stopHoldRepeat();
+          holdTimer = setTimeout(() => {
+            holdInterval = setInterval(() => {
+              adjustTierAmount(idx, delta);
+            }, 65);
+          }, 260);
+        };
+        btn.addEventListener('mousedown', start);
+        btn.addEventListener('touchstart', start, { passive: false });
+        btn.addEventListener('mouseup', stopHoldRepeat);
+        btn.addEventListener('mouseleave', stopHoldRepeat);
+        btn.addEventListener('touchend', stopHoldRepeat);
+      }
+
+      function renderTiers() {
+        tierListEl.innerHTML = TIERS.map((t, idx) => {
+          const isSel = selectedTierIndex === idx;
+          const currentAmt = tierAmounts[idx];
+
+          return `
+            <div class="ifc-tier-box rounded-xl px-4 py-3 cursor-pointer flex items-center justify-between gap-3 ${isSel ? 'is-selected' : ''}" data-tier-idx="${idx}" role="checkbox" aria-checked="${isSel}" tabindex="0">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="ifc-check-box" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm sm:text-base font-extrabold text-[#061C3D]">${t.tier}. ${t.label}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
+                ${t.isCustom ? `
+                  <div class="flex items-center bg-white border border-slate-400 rounded-lg px-2 py-1">
+                    <span class="text-xs font-bold text-slate-600 mr-1">$</span>
+                    <input type="number" min="10" step="10" value="${currentAmt}" data-custom-input="${idx}"
+                      class="w-20 text-xs sm:text-sm font-extrabold text-[#061C3D] bg-transparent outline-none font-mono" />
+                  </div>
+                ` : `
+                  <span class="px-2.5 py-1 rounded-lg bg-white/90 border border-emerald-400 text-xs sm:text-sm font-extrabold text-[#061C3D] font-mono min-w-[74px] text-center">
+                    ${fmtUSD(currentAmt)}
+                  </span>
+                `}
+
+                <!-- Darker Up / Down Arrows with Hold-to-Repeat -->
+                <div class="flex flex-col gap-0.5">
+                  <button type="button" class="ifc-arrow-btn" data-arrow="up" data-idx="${idx}" aria-label="Increase amount">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <button type="button" class="ifc-arrow-btn" data-arrow="down" data-idx="${idx}" aria-label="Decrease amount">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Bind tier row clicks
+        tierListEl.querySelectorAll('[data-tier-idx]').forEach(el => {
+          const idx = Number(el.getAttribute('data-tier-idx'));
+          el.addEventListener('click', () => {
+            selectedTierIndex = idx;
+            renderTiers();
+            updateSubmitState();
+          });
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectedTierIndex = idx;
+              renderTiers();
+              updateSubmitState();
+            }
+          });
+        });
+
+        // Bind custom input
+        tierListEl.querySelectorAll('[data-custom-input]').forEach(inp => {
+          const idx = Number(inp.getAttribute('data-custom-input'));
+          inp.addEventListener('focus', () => {
+            if (selectedTierIndex !== idx) {
+              selectedTierIndex = idx;
+              updateSubmitState();
+              tierListEl.querySelectorAll('[data-tier-idx]').forEach(card => {
+                card.classList.toggle('is-selected', Number(card.getAttribute('data-tier-idx')) === idx);
+              });
+            }
+          });
+          inp.addEventListener('input', () => {
+            const val = parseFloat(inp.value);
+            tierAmounts[idx] = isNaN(val) || val < 10 ? 10 : val;
+            selectedTierIndex = idx;
+            updateSubmitState();
+          });
+        });
+
+        // Bind darker arrows with hold-to-repeat
+        tierListEl.querySelectorAll('.ifc-arrow-btn').forEach(btn => {
+          const idx = Number(btn.getAttribute('data-idx'));
+          const delta = btn.getAttribute('data-arrow') === 'up' ? 1 : -1;
+          bindHoldArrow(btn, idx, delta);
+        });
+      }
+
+      window.addEventListener('mouseup', stopHoldRepeat);
+      window.addEventListener('ifc:languageChanged', () => {
+        langWarnEl.classList.add('hidden');
+      });
+
+      renderTiers();
+      updateSubmitState();
+
+      document.getElementById('homeProposalForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        apiErrorEl.classList.add('hidden');
+
+        let blocked = false;
+        if (selectedTierIndex === null) {
+          selectionWarnEl.classList.remove('hidden');
+          blocked = true;
+        } else {
+          selectionWarnEl.classList.add('hidden');
+        }
+
+        const langSelected = window.IFCTranslate && typeof window.IFCTranslate.hasChosenLanguage === 'function'
+          ? window.IFCTranslate.hasChosenLanguage()
+          : true;
+
+        if (!langSelected) {
+          langWarnEl.classList.remove('hidden');
+          blocked = true;
+        } else {
+          langWarnEl.classList.add('hidden');
+        }
+
+        if (blocked) return;
+
+        if (!this.checkValidity()) {
+          this.reportValidity();
+          return;
+        }
+
+        const selectedTier = TIERS[selectedTierIndex];
+        const selectedAmt = tierAmounts[selectedTierIndex];
+        const chosenLanguage = window.IFCTranslate?.getLanguage?.() || localStorage.getItem('ifcLanguage') || 'English';
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="animate-pulse">Submitting Investment Proposal...</span>';
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              firstName: document.getElementById('propFirstName').value.trim(),
+              lastName: document.getElementById('propLastName').value.trim(),
+              email: document.getElementById('propEmail').value.trim(),
+              whatsapp: document.getElementById('propWhatsapp').value.trim(),
+              phone: document.getElementById('propPhone').value.trim(),
+              pledgeRangeLabel: selectedTier.label,
+              pledgeAmount: selectedAmt,
+              preferredLanguage: chosenLanguage
+            })
+          });
+
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || !result.success) {
+            throw new Error(
+              result?.error?.message ||
+              result?.message ||
+              result?.errors?.map?.(i => i.msg).join(', ') ||
+              'Could not submit investment proposal.'
+            );
+          }
+
+          const profile = result.data?.profile;
+          const accessToken = result.data?.accessToken;
+
+          if (accessToken) {
+            localStorage.setItem('ifc_access_token', accessToken);
+            localStorage.removeItem('ifc_role');
+          }
+          if (profile) {
+            localStorage.setItem('ifc_profile', JSON.stringify(profile));
+          }
+          localStorage.setItem('ifcLanguage', chosenLanguage);
+          localStorage.setItem('ifcLanguageChosen', '1');
+
+          document.getElementById('createdInvestorId').textContent = profile?.investorId || 'IFC-NEW-HT';
+          document.getElementById('createdProposalAmount').textContent = `Selected Commitment: ${fmtUSD(selectedAmt)} USD (${selectedTier.label})`;
+
+          document.getElementById('homeProposalForm').classList.add('hidden');
+          document.getElementById('proposalSuccessCard').classList.remove('hidden');
+
+          if (typeof setupAuthUI === 'function') setupAuthUI();
+        } catch (err) {
+          apiErrorEl.textContent = err.message;
+          apiErrorEl.classList.remove('hidden');
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>Submit Investment Proposal</span>';
+        }
       });
     })();
   </script>
 </body>
-
 </html>

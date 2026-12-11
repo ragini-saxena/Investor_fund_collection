@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: investment-funds-collection
+    env: node
+    plan: free
+    buildCommand: npm install --prefix backend
+    startCommand: node backend/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_EXPIRY
+        value: 7d
+      - key: INVESTOR_ID_PREFIX
+        value: IFC
+      - key: INVESTOR_ID_SUFFIX
+        value: HT

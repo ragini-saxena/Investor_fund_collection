@@ -3,181 +3,701 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>Admin Communication Modals - Investors Funds Collection S.A.</title>
-  <meta content="Operational modals for direct constituent communication and mass secure registry notifications." name="description" />
-  
-  <!-- Plus Jakarta Sans Font -->
+  <title>Email, WhatsApp &amp; Message Templates - Admin Panel | Investment Funds Collection S.A.</title>
+  <meta content="Admin Email Inbox, WhatsApp Communication History, and Reusable Message Templates." name="description" />
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
-  
-  <!-- Tailwind CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+    .word-sheet {
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #cbd5e1;
+      min-height: 460px;
     }
   </style>
 </head>
-
 <body class="bg-[#F8FAFC] text-slate-900 antialiased font-sans min-h-screen flex flex-col md:flex-row selection:bg-[#D92534] selection:text-white">
-  <!-- Left Navigation Sidebar Partial -->
+
+  <!-- Left Admin Sidebar -->
   <div data-include="admin-sidebar"></div>
 
-  <!-- Main Container -->
+  <!-- Main Content -->
   <main class="flex-1 p-6 sm:p-10 lg:p-12 overflow-y-auto min-w-0">
-    <!-- Page Title Section -->
-    <div class="mb-8">
-      <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-50 text-[#D92534] border border-red-100 mb-2">
-        OPERATIONS BOARD
+
+    <!-- Header & Top View Switcher -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-2xl sm:text-[30px] font-extrabold text-[#061C3D] tracking-tight" id="pageMainHeading">
+          Investor Communications Center
+        </h1>
+        <p class="text-slate-500 text-sm mt-1">
+          Manage Email &amp; WhatsApp threads with complete constituent communication history and reusable Word templates.
+        </p>
       </div>
-      <h1 class="text-2xl sm:text-[32px] font-extrabold text-[#0a234f] tracking-tight">
-        Screen 2 — Admin Communication Modals
-      </h1>
-      <p class="text-slate-500 text-sm mt-1 font-normal max-w-3xl">
-        Manage personalized notifications and mass broadcasts across the Diaspora Trust Network.
-      </p>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="inline-flex p-1 bg-slate-200/70 rounded-xl gap-1 text-xs font-bold self-start">
+        <button type="button" id="tabBtnEmail" class="px-4 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-2">
+          <span>Email</span>
+          <span id="tabUnreadEmail" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#D92534] text-white hidden">0</span>
+        </button>
+        <button type="button" id="tabBtnWhatsapp" class="px-4 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-2">
+          <span>WhatsApp</span>
+          <span id="tabUnreadWhatsapp" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white hidden">0</span>
+        </button>
+        <button type="button" id="tabBtnTemplates" class="px-4 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-2">
+          <span>Message Templates (Word Page)</span>
+        </button>
+      </div>
     </div>
 
-    <!-- 3-Column Grid Layout -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
-      
-      <!-- Card 1: Single Recipient Message (State 1) -->
-      <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-xs border border-slate-200/90 text-slate-800 flex flex-col justify-between transition-all">
-        <div>
-          <div class="flex justify-between items-center pb-3 mb-4 border-b border-slate-100">
-            <h2 class="text-base font-bold text-slate-900 tracking-tight">Single Recipient Message</h2>
-            <span class="text-xs font-bold text-[#1d4ed8] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">State 1</span>
-          </div>
+    <!-- ======================================================================= -->
+    <!-- PANEL 1: EMAIL & WHATSAPP INBOX + FULL COMMUNICATION HISTORY (Q8)       -->
+    <!-- ======================================================================= -->
+    <section id="inboxPanel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-          <div class="space-y-4">
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5" for="toField">To Field</label>
-              <div class="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 flex items-center justify-between">
-                <span id="toField">Marie Laurant (mlaurant@diaspora.org)</span>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5" for="subjField1">Subject</label>
-              <input class="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20 focus:border-[#061C3D] transition-all" id="subjField1" placeholder="Enter message subject..." type="text" value="Inquiry Regarding Return Destination Card Verification" />
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5" for="bodyField1">Message Preview</label>
-              <textarea class="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-600 leading-relaxed placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20 focus:border-[#061C3D] transition-all min-h-[85px] resize-none" id="bodyField1">Dear Marie, we have received your request regarding refund transaction hash REF-28391-HT. Our team is verifying your Visa card details (*9012) to expedite the release.</textarea>
-            </div>
-          </div>
+      <!-- Left: Message List (5 cols) -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+          <h2 class="text-sm font-extrabold text-[#061C3D] uppercase tracking-wider" id="inboxListTitle">Messages</h2>
+          <button type="button" id="btnNewOutboundMsg" class="px-3 py-1.5 rounded-lg bg-[#061C3D] hover:bg-[#0B254E] text-white text-xs font-bold cursor-pointer">
+            + Compose
+          </button>
         </div>
-
-        <div class="pt-5 mt-5 border-t border-slate-100 flex justify-end gap-2.5">
-          <button class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all cursor-pointer" type="button">
-            Cancel
-          </button>
-          <button class="px-5 py-2 rounded-xl bg-[#D92534] hover:bg-[#B91C1C] text-white text-xs font-bold shadow-xs transition-all cursor-pointer" onclick="alert('Message dispatched securely to Marie Laurant.')" type="button">
-            Send Message
-          </button>
+        <div class="p-3 border-b border-slate-100 bg-slate-50/70">
+          <input id="inboxSearch" type="text" placeholder="Search investor name, ID, email or message..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20" />
+        </div>
+        <div id="messageListContainer" class="divide-y divide-slate-100 max-h-[580px] overflow-y-auto">
+          <div class="p-8 text-center text-xs text-slate-400 animate-pulse">Loading messages…</div>
         </div>
       </div>
 
-      <!-- Card 2: Mass Broadcast Dispatch (State 2) -->
-      <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-xs border border-slate-200/90 text-slate-800 flex flex-col justify-between transition-all">
-        <div>
-          <div class="flex justify-between items-center pb-3 mb-4 border-b border-slate-100">
-            <h2 class="text-base font-bold text-slate-900 tracking-tight">Mass Broadcast Dispatch</h2>
-            <span class="text-xs font-bold text-[#1d4ed8] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">State 2</span>
+      <!-- Right: Selected Thread & Communication History (7 cols) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+        <div id="threadEmptyState" class="p-12 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </div>
+          <h3 class="text-sm font-bold text-[#061C3D]">Select a message to view communication history</h3>
+          <p class="text-xs text-slate-500 mt-1">All prior Email &amp; WhatsApp messages with the constituent will appear automatically.</p>
+        </div>
+
+        <div id="threadActiveView" class="hidden flex-col">
+          <!-- Thread Header -->
+          <div class="p-5 sm:p-6 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 id="threadContactName" class="text-lg font-extrabold text-[#061C3D]">—</h3>
+                <span id="threadInvestorIdBadge" class="text-[11px] font-mono font-bold text-[#1d4ed8] bg-blue-50 px-2 py-0.5 rounded hidden">—</span>
+              </div>
+              <div id="threadContactInfo" class="text-xs text-slate-500 mt-0.5">—</div>
+            </div>
+            <span id="threadHistoryBadge" class="text-[11px] font-bold text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-full self-start sm:self-center">
+              0 messages in history
+            </span>
           </div>
 
-          <div class="space-y-4">
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5" for="groupSelector">Recipient Group Selector</label>
-              <div class="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 flex items-center justify-between" id="groupSelector">
-                <span>All Potential Investors</span>
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EBF3FC] text-[#061C3D] border border-blue-100">
-                  247 recipients
-                </span>
+          <!-- Full Communication History Feed (Q8) -->
+          <div id="threadHistoryFeed" class="p-5 sm:p-6 space-y-3 max-h-[340px] overflow-y-auto bg-[#F8FAFC]">
+            <!-- Populated dynamically with inbound/outbound history across channels -->
+          </div>
+
+          <!-- Reply & Quick Template Bar -->
+          <form id="replyForm" class="p-5 sm:p-6 border-t border-slate-200 bg-white space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <label class="text-xs font-extrabold text-[#061C3D] uppercase tracking-wider">Send Reply</label>
+              <div class="flex items-center gap-2">
+                <select id="replyChannelSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-[#061C3D] bg-slate-50">
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="email">Email</option>
+                </select>
+                <select id="replyTemplatePicker" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 bg-slate-50 max-w-[200px]">
+                  <option value="">Insert Saved Template…</option>
+                </select>
               </div>
             </div>
 
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5" for="subjField2">Subject</label>
-              <input class="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20 focus:border-[#061C3D] transition-all" id="subjField2" placeholder="Enter broadcast subject..." type="text" value="Important Update: Capital Repatriation & Secured Registry Status" />
-            </div>
+            <input id="replySubject" type="text" placeholder="Subject (for Email)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20" />
+            <textarea id="replyBody" rows="4" required placeholder="Type your reply or pick a saved template above..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20"></textarea>
 
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5" for="bodyField2">Broadcast Content</label>
-              <textarea class="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-600 leading-relaxed placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20 focus:border-[#061C3D] transition-all min-h-[85px] resize-none" id="bodyField2">Valued Investors, please be advised that our secure portal at Pétion-Ville has updated all ledger balances. You can now verify your ID numbers and review return receipts through the portal interface.</textarea>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span id="replyStatusMsg" class="text-xs font-semibold text-emerald-700 hidden">Reply recorded &amp; dispatched!</span>
+              <div class="flex items-center gap-2 ml-auto">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#D92534] hover:bg-[#B91C1C] text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer transition-colors">
+                  Send Message
+                </button>
+              </div>
             </div>
-          </div>
+          </form>
         </div>
 
-        <div class="pt-5 mt-5 border-t border-slate-100 flex justify-end gap-2.5">
-          <button class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all cursor-pointer" type="button">
-            Cancel
+        <!-- Compose Modal / Form for New Outbound Message -->
+        <form id="composeForm" class="hidden p-6 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h3 class="text-base font-extrabold text-[#061C3D]">New Outbound Message</h3>
+            <button type="button" id="btnCancelCompose" class="text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer">Cancel</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Channel</label>
+              <select id="composeChannel" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold">
+                <option value="whatsapp">WhatsApp</option>
+                <option value="email">Email</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Investor ID (Optional)</label>
+              <input id="composeInvestorId" type="text" placeholder="e.g. IFC-1000-HT" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Recipient Name</label>
+              <input id="composeName" type="text" required placeholder="e.g. Jean Baptiste" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Email or WhatsApp Number</label>
+              <input id="composeContact" type="text" required placeholder="email@example.com or +509..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Insert Template</label>
+            <select id="composeTemplatePicker" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50">
+              <option value="">Choose a saved template…</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Subject</label>
+            <input id="composeSubject" type="text" placeholder="Message subject" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Message Body</label>
+            <textarea id="composeBody" rows="5" required placeholder="Write message content..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+          </div>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#061C3D] hover:bg-[#0B254E] text-white text-xs sm:text-sm font-bold cursor-pointer">
+            Save &amp; Send Message
           </button>
-          <button class="px-5 py-2 rounded-xl bg-[#061C3D] hover:bg-[#0B254E] text-white text-xs font-bold shadow-xs transition-all cursor-pointer" onclick="alert('Mass broadcast scheduled to 247 recipients.')" type="button">
-            Dispatch Broadcast
+        </form>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- PANEL 2: BLANK WORD PAGE / REUSABLE MESSAGE TEMPLATES (Q2)              -->
+    <!-- ======================================================================= -->
+    <section id="templatesPanel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Saved Common Messages List (4 cols) -->
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-extrabold text-[#061C3D]">Saved Templates</h2>
+            <p class="text-[11px] text-slate-500">Click to open or create a blank page</p>
+          </div>
+          <button type="button" id="btnNewBlankTemplate" class="px-3 py-1.5 rounded-lg bg-[#D92534] hover:bg-[#B91C1C] text-white text-xs font-bold cursor-pointer">
+            + Blank Page
           </button>
+        </div>
+        <div id="templatesListContainer" class="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+          <div class="p-8 text-center text-xs text-slate-400">Loading templates…</div>
         </div>
       </div>
 
-      <!-- Card 3: Warning: Safe Dispatch (State 3) -->
-      <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-xs border border-slate-200/90 text-slate-800 flex flex-col justify-between transition-all">
-        <div>
-          <div class="flex justify-between items-center pb-3 mb-4 border-b border-slate-100">
-            <h2 class="text-base font-bold text-slate-900 tracking-tight">Warning: Safe Dispatch</h2>
-            <span class="text-xs font-bold text-[#b45309] bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-100">State 3</span>
-          </div>
+      <!-- Right: Word-Style Blank Document Sheet (8 cols) -->
+      <div class="lg:col-span-8">
+        <div class="word-sheet rounded-2xl p-6 sm:p-10 flex flex-col justify-between">
+          <form id="templateEditorForm" class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#061C3D] text-[11px] font-extrabold uppercase tracking-wider">Word Document Notepad</span>
+                <span id="tplSaveStatus" class="text-xs font-bold text-emerald-700 hidden">Saved ✓</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="btnCopyTemplate" class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">
+                  Copy Text
+                </button>
+                <button type="button" id="btnDeleteTemplate" class="hidden px-3.5 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-xs font-bold text-red-700 cursor-pointer">
+                  Delete
+                </button>
+                <button type="submit" class="px-4 py-1.5 rounded-lg bg-[#061C3D] hover:bg-[#0B254E] text-white text-xs font-bold cursor-pointer">
+                  Save Template
+                </button>
+              </div>
+            </div>
 
-          <div class="space-y-4">
-            <!-- Warning Banner -->
-            <div class="bg-red-50 border border-red-200 rounded-xl p-4 flex gap-3.5 items-start">
-              <div class="w-8 h-8 rounded-lg bg-red-100 text-[#D92534] flex items-center justify-center shrink-0 font-bold">
-                ⚠️
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" for="tplTitle">Template Title</label>
+                <input id="tplTitle" type="text" required placeholder="e.g. Follow-up to Complete Investment" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-[#061C3D] focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20" />
               </div>
               <div>
-                <h3 class="text-xs sm:text-sm font-bold text-red-900 mb-1">
-                  Confirm Target Group Size
-                </h3>
-                <p class="text-xs text-red-700 leading-relaxed">
-                  You are about to send this customized broadcast to <strong>247 recipients</strong>. Once released, transmission cannot be reversed.
-                </p>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" for="tplChannel">Channel</label>
+                <select id="tplChannel" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800">
+                  <option value="both">Email &amp; WhatsApp</option>
+                  <option value="whatsapp">WhatsApp Only</option>
+                  <option value="email">Email Only</option>
+                </select>
               </div>
             </div>
 
-            <!-- Target Summary -->
-            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-xs">
-              <div class="flex justify-between text-slate-600">
-                <span>Estimated Deliverability:</span>
-                <span class="font-bold text-slate-900">99.8%</span>
-              </div>
-              <div class="flex justify-between text-slate-600">
-                <span>Channels Active:</span>
-                <span class="font-bold text-slate-900">Email, SMS, Portal Push</span>
-              </div>
-              <div class="flex justify-between text-slate-600">
-                <span>Registry Covenant:</span>
-                <span class="font-bold text-emerald-700">Audit Logged (Level 4)</span>
-              </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" for="tplSubject">Email Subject Line</label>
+              <input id="tplSubject" type="text" placeholder="Optional email subject..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20" />
             </div>
-          </div>
-        </div>
 
-        <div class="pt-5 mt-5 border-t border-slate-100 flex justify-end gap-2.5">
-          <button class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all cursor-pointer" type="button">
-            Go Back
-          </button>
-          <button class="px-5 py-2 rounded-xl bg-[#D92534] hover:bg-[#B91C1C] text-white text-xs font-bold shadow-xs transition-all cursor-pointer" onclick="alert('Confirmed: Mass Broadcast Authorized and Dispatched to 247 constituents.')" type="button">
-            Confirm &amp; Send
-          </button>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" for="tplBody">Blank Document Content</label>
+              <textarea id="tplBody" rows="13" required placeholder="Type or paste commonly used investor messages here so you can copy or insert them anytime..." class="w-full p-4 rounded-xl border border-slate-200 bg-[#FAFCFF] text-sm leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20 resize-y"></textarea>
+            </div>
+          </form>
         </div>
       </div>
 
-    </div>
+    </section>
+
   </main>
 
-  <!-- Scripts -->
   <script src="js/include.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const API_BASE = window.IFC_API_BASE_URL || 'http://localhost:4000/api/v1/investors';
+      const urlParams = new URLSearchParams(window.location.search);
+      let activeMode = urlParams.get('tab') === 'templates'
+        ? 'templates'
+        : (urlParams.get('channel') === 'whatsapp' ? 'whatsapp' : 'email');
+
+      let allMessages = [];
+      let allTemplates = [];
+      let activeMessage = null;
+      let activeTemplateId = null;
+
+      const inboxPanel = document.getElementById('inboxPanel');
+      const templatesPanel = document.getElementById('templatesPanel');
+      const tabBtnEmail = document.getElementById('tabBtnEmail');
+      const tabBtnWhatsapp = document.getElementById('tabBtnWhatsapp');
+      const tabBtnTemplates = document.getElementById('tabBtnTemplates');
+
+      const fmtDateTime = (d) => {
+        if (!d) return '';
+        const dt = new Date(String(d).replace(' ', 'T'));
+        return isNaN(dt.getTime()) ? d : dt.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      };
+
+      function updateModeUI() {
+        const setBtn = (btn, active) => {
+          btn.className = active
+            ? 'px-4 py-2 rounded-lg bg-white text-[#061C3D] shadow-xs transition-all cursor-pointer flex items-center gap-2 font-bold'
+            : 'px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer flex items-center gap-2 font-bold';
+        };
+        setBtn(tabBtnEmail, activeMode === 'email');
+        setBtn(tabBtnWhatsapp, activeMode === 'whatsapp');
+        setBtn(tabBtnTemplates, activeMode === 'templates');
+
+        if (activeMode === 'templates') {
+          inboxPanel.classList.add('hidden');
+          templatesPanel.classList.remove('hidden');
+          document.getElementById('pageMainHeading').textContent = 'Blank Word Page — Message Templates';
+        } else {
+          templatesPanel.classList.add('hidden');
+          inboxPanel.classList.remove('hidden');
+          document.getElementById('pageMainHeading').textContent =
+            activeMode === 'whatsapp' ? 'WhatsApp Messages & History' : 'Email Inbox & History';
+          document.getElementById('inboxListTitle').textContent =
+            activeMode === 'whatsapp' ? 'WhatsApp Threads' : 'Email Messages';
+          renderMessageList();
+        }
+      }
+
+      tabBtnEmail.addEventListener('click', () => {
+        activeMode = 'email';
+        history.replaceState(null, '', 'contact-messaging.html?channel=email');
+        updateModeUI();
+        if (typeof updateActiveAdminSidebar === 'function') updateActiveAdminSidebar();
+      });
+
+      tabBtnWhatsapp.addEventListener('click', () => {
+        activeMode = 'whatsapp';
+        history.replaceState(null, '', 'contact-messaging.html?channel=whatsapp');
+        updateModeUI();
+        if (typeof updateActiveAdminSidebar === 'function') updateActiveAdminSidebar();
+      });
+
+      tabBtnTemplates.addEventListener('click', () => {
+        activeMode = 'templates';
+        history.replaceState(null, '', 'contact-messaging.html?tab=templates');
+        updateModeUI();
+        if (typeof updateActiveAdminSidebar === 'function') updateActiveAdminSidebar();
+      });
+
+      function syncUnreadBadges(counts) {
+        const emailCount = counts?.email || 0;
+        const waCount = counts?.whatsapp || 0;
+        const tEmail = document.getElementById('tabUnreadEmail');
+        const tWa = document.getElementById('tabUnreadWhatsapp');
+        if (tEmail) {
+          tEmail.textContent = emailCount;
+          tEmail.classList.toggle('hidden', emailCount <= 0);
+        }
+        if (tWa) {
+          tWa.textContent = waCount;
+          tWa.classList.toggle('hidden', waCount <= 0);
+        }
+        if (typeof loadAdminUnreadBadges === 'function') loadAdminUnreadBadges();
+      }
+
+      function renderMessageList() {
+        const container = document.getElementById('messageListContainer');
+        const query = (document.getElementById('inboxSearch').value || '').trim().toLowerCase();
+
+        const filtered = allMessages.filter(m => {
+          if (m.channel !== activeMode) return false;
+          if (!query) return true;
+          return (m.sender_name || '').toLowerCase().includes(query) ||
+                 (m.investor_id || '').toLowerCase().includes(query) ||
+                 (m.sender_contact || '').toLowerCase().includes(query) ||
+                 (m.body || '').toLowerCase().includes(query);
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">No ${activeMode} messages found.</div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map(m => {
+          const isUnread = !m.is_read && m.direction === 'inbound';
+          const isSel = activeMessage && activeMessage.id === m.id;
+          return `
+            <button type="button" data-msg-id="${m.id}" class="w-full text-left p-4 hover:bg-slate-50 transition-colors cursor-pointer ${isSel ? 'bg-blue-50/60 border-l-4 border-[#061C3D]' : ''}">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${isUnread ? '<span class="w-2 h-2 rounded-full bg-[#D92534] shrink-0"></span>' : ''}
+                  <span class="text-sm font-extrabold text-[#061C3D] truncate">${m.sender_name}</span>
+                </div>
+                <span class="text-[10px] font-semibold text-slate-400 shrink-0">${fmtDateTime(m.created_at)}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-mono text-slate-500 truncate">${m.sender_contact}${m.investor_id ? ' • ' + m.investor_id : ''}</span>
+                <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${m.direction === 'outbound' ? 'bg-slate-100 text-slate-600' : 'bg-emerald-50 text-emerald-700'}">${m.direction}</span>
+              </div>
+              <p class="text-xs text-slate-600 truncate">${m.body}</p>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-msg-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.getAttribute('data-msg-id'));
+            const msg = allMessages.find(x => x.id === id);
+            if (msg) openMessageThread(msg);
+          });
+        });
+      }
+
+      document.getElementById('inboxSearch').addEventListener('input', renderMessageList);
+
+      async function openMessageThread(msg) {
+        activeMessage = msg;
+        document.getElementById('composeForm').classList.add('hidden');
+        document.getElementById('threadEmptyState').classList.add('hidden');
+        document.getElementById('threadActiveView').classList.remove('hidden');
+        document.getElementById('threadActiveView').classList.add('flex');
+
+        document.getElementById('threadContactName').textContent = msg.sender_name;
+        document.getElementById('threadContactInfo').textContent = msg.sender_contact;
+        const idBadge = document.getElementById('threadInvestorIdBadge');
+        if (msg.investor_id) {
+          idBadge.textContent = msg.investor_id;
+          idBadge.classList.remove('hidden');
+        } else {
+          idBadge.classList.add('hidden');
+        }
+
+        document.getElementById('replyChannelSelect').value = msg.channel || activeMode;
+        document.getElementById('replySubject').value = msg.subject ? `Re: ${msg.subject}` : 'Update from Investment Funds Collection S.A.';
+
+        // Mark unread inbound message as read
+        if (!msg.is_read) {
+          try {
+            await fetch(`${API_BASE}/admin/messages/${msg.id}/read`, { method: 'PATCH' });
+            msg.is_read = 1;
+            loadMessages();
+          } catch (_) {}
+        } else {
+          renderMessageList();
+        }
+
+        // Q8: Load full communication history with this person (WhatsApp + Email)
+        const feed = document.getElementById('threadHistoryFeed');
+        feed.innerHTML = '<div class="text-center text-xs text-slate-400 animate-pulse py-6">Loading communication history…</div>';
+
+        try {
+          const qs = new URLSearchParams({
+            investorId: msg.investor_id || '',
+            senderContact: msg.sender_contact || ''
+          });
+          const res = await fetch(`${API_BASE}/admin/messages/history?${qs.toString()}`);
+          const json = await res.json();
+          const historyItems = json?.data || [msg];
+
+          document.getElementById('threadHistoryBadge').textContent = `${historyItems.length} message${historyItems.length === 1 ? '' : 's'} in history`;
+
+          feed.innerHTML = historyItems.map(h => {
+            const isOut = h.direction === 'outbound';
+            const channelTag = h.channel === 'whatsapp'
+              ? '<span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">WhatsApp</span>'
+              : '<span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded">Email</span>';
+            return `
+              <div class="flex flex-col ${isOut ? 'items-end' : 'items-start'}">
+                <div class="max-w-[85%] rounded-2xl p-3.5 text-xs sm:text-sm ${isOut ? 'bg-[#061C3D] text-white' : 'bg-white border border-slate-200 text-slate-800'} shadow-2xs">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    ${channelTag}
+                    <span class="text-[10px] ${isOut ? 'text-slate-300' : 'text-slate-400'}">${isOut ? 'Admin' : h.sender_name} • ${fmtDateTime(h.created_at)}</span>
+                  </div>
+                  ${h.subject ? `<div class="font-bold text-xs mb-1 ${isOut ? 'text-blue-200' : 'text-[#061C3D]'}">${h.subject}</div>` : ''}
+                  <div class="whitespace-pre-wrap leading-relaxed">${h.body}</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          feed.scrollTop = feed.scrollHeight;
+        } catch (err) {
+          feed.innerHTML = `<div class="text-xs text-red-600 p-4">Could not load history: ${err.message}</div>`;
+        }
+      }
+
+      // Reply Form
+      document.getElementById('replyForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!activeMessage) return;
+
+        const channel = document.getElementById('replyChannelSelect').value;
+        const subject = document.getElementById('replySubject').value.trim();
+        const body = document.getElementById('replyBody').value.trim();
+        if (!body) return;
+
+        try {
+          const res = await fetch(`${API_BASE}/admin/messages`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              investorId: activeMessage.investor_id,
+              senderName: activeMessage.sender_name,
+              senderContact: activeMessage.sender_contact,
+              channel,
+              subject,
+              body
+            })
+          });
+          if (!res.ok) throw new Error('Failed to save reply');
+
+          document.getElementById('replyBody').value = '';
+          const statusEl = document.getElementById('replyStatusMsg');
+          statusEl.classList.remove('hidden');
+          setTimeout(() => statusEl.classList.add('hidden'), 3000);
+
+          if (channel === 'whatsapp' && activeMessage.sender_contact) {
+            const digits = activeMessage.sender_contact.replace(/\D/g, '');
+            if (digits.length >= 7) {
+              window.open(`https://wa.me/${digits}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+            }
+          } else if (channel === 'email' && activeMessage.sender_contact?.includes('@')) {
+            window.location.href = `mailto:${encodeURIComponent(activeMessage.sender_contact)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          }
+
+          await loadMessages();
+          await openMessageThread(activeMessage);
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+
+      // Compose Outbound Message
+      document.getElementById('btnNewOutboundMsg').addEventListener('click', () => {
+        document.getElementById('threadEmptyState').classList.add('hidden');
+        document.getElementById('threadActiveView').classList.add('hidden');
+        document.getElementById('composeForm').classList.remove('hidden');
+        document.getElementById('composeChannel').value = activeMode === 'whatsapp' ? 'whatsapp' : 'email';
+      });
+      document.getElementById('btnCancelCompose').addEventListener('click', () => {
+        document.getElementById('composeForm').classList.add('hidden');
+        document.getElementById('threadEmptyState').classList.remove('hidden');
+      });
+
+      document.getElementById('composeForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const channel = document.getElementById('composeChannel').value;
+        const investorId = document.getElementById('composeInvestorId').value.trim() || null;
+        const senderName = document.getElementById('composeName').value.trim();
+        const senderContact = document.getElementById('composeContact').value.trim();
+        const subject = document.getElementById('composeSubject').value.trim();
+        const body = document.getElementById('composeBody').value.trim();
+
+        const res = await fetch(`${API_BASE}/admin/messages`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ investorId, senderName, senderContact, channel, subject, body })
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          this.reset();
+          this.classList.add('hidden');
+          await loadMessages();
+          openMessageThread(json.data);
+        }
+      });
+
+      // Templates Dropdown Binding
+      function populateTemplatePickers() {
+        ['replyTemplatePicker', 'composeTemplatePicker'].forEach(selId => {
+          const sel = document.getElementById(selId);
+          if (!sel) return;
+          sel.innerHTML = '<option value="">Insert Saved Template…</option>' +
+            allTemplates.map(t => `<option value="${t.id}">${t.title}</option>`).join('');
+        });
+      }
+
+      document.getElementById('replyTemplatePicker').addEventListener('change', function () {
+        const tpl = allTemplates.find(t => t.id === Number(this.value));
+        if (!tpl) return;
+        if (tpl.subject) document.getElementById('replySubject').value = tpl.subject;
+        document.getElementById('replyBody').value = tpl.body;
+        this.value = '';
+      });
+
+      document.getElementById('composeTemplatePicker').addEventListener('change', function () {
+        const tpl = allTemplates.find(t => t.id === Number(this.value));
+        if (!tpl) return;
+        if (tpl.subject) document.getElementById('composeSubject').value = tpl.subject;
+        document.getElementById('composeBody').value = tpl.body;
+        this.value = '';
+      });
+
+      // Blank Word Page Template Editor (Q2)
+      function renderTemplatesList() {
+        const container = document.getElementById('templatesListContainer');
+        if (allTemplates.length === 0) {
+          container.innerHTML = '<div class="p-8 text-center text-xs text-slate-400">No saved templates yet. Use "+ Blank Page" to create one.</div>';
+          return;
+        }
+        container.innerHTML = allTemplates.map(t => {
+          const isSel = activeTemplateId === t.id;
+          return `
+            <button type="button" data-tpl-id="${t.id}" class="w-full text-left p-4 hover:bg-slate-50 transition-colors cursor-pointer ${isSel ? 'bg-blue-50/60 border-l-4 border-[#061C3D]' : ''}">
+              <div class="text-sm font-bold text-[#061C3D] truncate">${t.title}</div>
+              <div class="text-[11px] font-semibold text-slate-400 uppercase mt-0.5">${t.channel}</div>
+              <p class="text-xs text-slate-500 truncate mt-1">${t.body}</p>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-tpl-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tpl = allTemplates.find(x => x.id === Number(btn.getAttribute('data-tpl-id')));
+            if (tpl) selectTemplateForEdit(tpl);
+          });
+        });
+      }
+
+      function selectTemplateForEdit(tpl) {
+        activeTemplateId = tpl.id;
+        document.getElementById('tplTitle').value = tpl.title || '';
+        document.getElementById('tplChannel').value = tpl.channel || 'both';
+        document.getElementById('tplSubject').value = tpl.subject || '';
+        document.getElementById('tplBody').value = tpl.body || '';
+        document.getElementById('btnDeleteTemplate').classList.remove('hidden');
+        renderTemplatesList();
+      }
+
+      document.getElementById('btnNewBlankTemplate').addEventListener('click', () => {
+        activeTemplateId = null;
+        document.getElementById('templateEditorForm').reset();
+        document.getElementById('btnDeleteTemplate').classList.add('hidden');
+        renderTemplatesList();
+        document.getElementById('tplTitle').focus();
+      });
+
+      document.getElementById('btnCopyTemplate').addEventListener('click', async () => {
+        const txt = document.getElementById('tplBody').value;
+        if (!txt) return;
+        await navigator.clipboard.writeText(txt).catch(() => {});
+        const st = document.getElementById('tplSaveStatus');
+        st.textContent = 'Copied to clipboard ✓';
+        st.classList.remove('hidden');
+        setTimeout(() => st.classList.add('hidden'), 2000);
+      });
+
+      document.getElementById('btnDeleteTemplate').addEventListener('click', async () => {
+        if (!activeTemplateId || !confirm('Delete this saved template?')) return;
+        await fetch(`${API_BASE}/admin/templates/${activeTemplateId}`, { method: 'DELETE' });
+        activeTemplateId = null;
+        document.getElementById('templateEditorForm').reset();
+        document.getElementById('btnDeleteTemplate').classList.add('hidden');
+        await loadTemplates();
+      });
+
+      document.getElementById('templateEditorForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const payload = {
+          id: activeTemplateId,
+          title: document.getElementById('tplTitle').value.trim(),
+          channel: document.getElementById('tplChannel').value,
+          subject: document.getElementById('tplSubject').value.trim(),
+          body: document.getElementById('tplBody').value
+        };
+        const res = await fetch(`${API_BASE}/admin/templates`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          activeTemplateId = json.data.id;
+          const st = document.getElementById('tplSaveStatus');
+          st.textContent = 'Saved ✓';
+          st.classList.remove('hidden');
+          setTimeout(() => st.classList.add('hidden'), 2500);
+          await loadTemplates();
+          document.getElementById('btnDeleteTemplate').classList.remove('hidden');
+        }
+      });
+
+      async function loadMessages() {
+        try {
+          const res = await fetch(`${API_BASE}/admin/messages?channel=all`);
+          const json = await res.json();
+          if (res.ok && json.success) {
+            allMessages = json.data.messages || [];
+            syncUnreadBadges(json.data.unreadCounts);
+            renderMessageList();
+          }
+        } catch (err) {
+          console.error('Messages load error:', err);
+        }
+      }
+
+      async function loadTemplates() {
+        try {
+          const res = await fetch(`${API_BASE}/admin/templates`);
+          const json = await res.json();
+          if (res.ok && json.success) {
+            allTemplates = json.data || [];
+            renderTemplatesList();
+            populateTemplatePickers();
+          }
+        } catch (err) {
+          console.error('Templates load error:', err);
+        }
+      }
+
+      updateModeUI();
+      loadMessages();
+      loadTemplates();
+    })();
+  </script>
 </body>
 </html>

@@ -126,55 +126,132 @@
     .ifc-spinner {
       animation: ifc-spin .7s linear infinite;
     }
+
+    .ifc-tricolor-frame {
+      padding: 4px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0038A8 0%, #0038A8 34%, #FFFFFF 34%, #FFFFFF 66%, #D21034 66%, #D21034 100%);
+      box-shadow: 0 10px 25px rgba(6, 28, 61, 0.25);
+    }
+    .ifc-tricolor-frame-inner {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #061C3D;
+    }
+
+    .ifc-tier-box {
+      background-color: rgb(189, 249, 220);
+      border: 2px solid #86efac;
+      transition: all 0.16s ease;
+    }
+    .ifc-tier-box:hover {
+      border-color: #059669;
+    }
+    .ifc-tier-box.is-selected {
+      border-color: #061C3D;
+      box-shadow: 0 0 0 2px rgba(6, 28, 61, 0.18);
+    }
+    .ifc-check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background-color: #ffffff;
+      border: 2px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .ifc-check-box svg {
+      color: #cbd5e1;
+      transition: color 0.15s ease;
+    }
+    .ifc-tier-box.is-selected .ifc-check-box {
+      background-color: #061C3D;
+      border-color: #061C3D;
+    }
+    .ifc-tier-box.is-selected .ifc-check-box svg {
+      color: #ffffff;
+    }
+    .ifc-arrow-btn {
+      background-color: #334155;
+      color: #ffffff;
+      border-radius: 5px;
+      width: 24px;
+      height: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .ifc-arrow-btn:hover { background-color: #0f172a; }
+    .ifc-arrow-btn:active { background-color: #D92534; }
   </style>
 </head>
 
 <body class="bg-[#F8FAFC] text-slate-900 antialiased font-sans min-h-screen flex flex-col selection:bg-[#D92534] selection:text-white">
 
-  <!-- Shared Header -->
+  <!-- Shared Header (5c: Dashboard, My Profile, Make Investment, Home, Share, Contact Us - no Email tab) -->
   <div data-include="header"></div>
 
+  <!-- 5b & 5l: Copied Map Photo & Framed Logo matching Profile Page, original size -->
+  <section class="bg-[#061C3D] text-white py-5 sm:py-6 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6 lg:gap-10">
+        <div class="rounded-[18px] overflow-hidden shadow-xl border-2 border-white/25 bg-[#0A234A] shrink-0">
+          <img alt="Map of Haiti Operations" src="assets/haiti-map.svg" class="h-[180px] sm:h-[210px] w-[280px] sm:w-[330px] object-cover block" />
+        </div>
+        <div class="ifc-tricolor-frame shrink-0">
+          <div class="ifc-tricolor-frame-inner h-[180px] sm:h-[210px] w-[280px] sm:w-[330px] flex items-center justify-center">
+            <img alt="Investment Funds Collection S.A. Logo" src="assets/ifc-logo.svg" class="w-full h-full object-contain block" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Main Content Area -->
-  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-    
-    <!-- Breadcrumb & Step Indicator -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- 5d: Welcome Banner in large letters -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 pb-6 border-b border-slate-200/80">
       <div>
-        <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
-          <span>Investment Flow</span>
-          <span>•</span>
-          <span class="text-[#D92534] font-bold">Step 1 of 2: Capital Allocation</span>
-        </div>
-        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#061C3D] tracking-tight">
-          Make Your Investment
+        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-black text-[#061C3D] tracking-tight">
+          Welcome to the investment page
         </h1>
-        <p class="text-slate-600 text-sm sm:text-base mt-1 font-normal">
-          Allocate capital directly into vetted Haitian trade, agriculture, and logistical infrastructure pools.
+        <p class="text-slate-600 text-sm sm:text-base mt-1.5 font-normal">
+          Review your investment tier, verify your investor profile, and authorize your capital transfer.
         </p>
       </div>
 
       <div class="inline-flex items-center gap-3 bg-white border border-slate-200 px-4 py-2 rounded-xl shadow-xs self-start sm:self-center">
         <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
         <div class="text-xs">
-          <span class="text-slate-500 block">Active Escrow Session</span>
-          <span class="font-bold text-slate-800" id="escrowSessionUser">Loading Escrow Session…</span>
+          <span class="text-slate-500 block">Active Investor Session</span>
+          <span class="font-bold text-slate-800" id="escrowSessionUser">Loading Session…</span>
         </div>
       </div>
     </div>
 
     <!-- Main 2-Column Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      
-      <!-- Left Column: Payment & Allocation Form (7 cols) -->
+
+      <!-- Left Column: Funds Authorization & Payment Methods (7 cols) -->
       <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 lg:p-9 shadow-sm">
-        
+        <div class="mb-6 pb-4 border-b border-slate-100">
+          <h2 class="text-xl font-extrabold text-[#061C3D]">Funds authorization</h2>
+          <p class="text-xs text-slate-500 mt-1">Choose your preferred transfer method and authorize your selected commitment.</p>
+        </div>
+
         <!-- Step 1: Select Method Tabs -->
         <div class="mb-8">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="text-base sm:text-lg font-bold text-[#061C3D] flex items-center gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-[#061C3D] flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-[#061C3D] text-white text-xs flex items-center justify-center font-bold">1</span>
-              <span>Select Payment Method</span>
-            </h2>
+              <span>Select Transfer Method</span>
+            </h3>
             <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
               Zero Surcharge
             </span>
@@ -468,11 +545,11 @@
             </label>
           </div>
 
-          <!-- Authorize Submit Button -->
+          <!-- 5k: Authorize Submit Button ("Make Transfer Now" in red/blue) -->
           <div class="mt-7">
             <button type="submit" id="submitPaymentBtn"
               class="w-full h-14 bg-[#D92534] hover:bg-[#B91C1C] active:bg-[#991B1B] text-white font-extrabold text-base rounded-2xl transition-all shadow-md hover:shadow-lg cursor-pointer flex items-center justify-center gap-2 group">
-              <span id="submitBtnText">Authorise Security Deposit &amp; Transfer</span>
+              <span id="submitBtnText">Make Transfer Now</span>
               <svg id="submitBtnArrow" class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
@@ -498,138 +575,68 @@
         </form>
       </div>
 
-      <!-- Right Column: Investment Pool & Projected Yield Card (5 cols) -->
+      <!-- Right Column: Commitment Details, 7 Tiers, Investor Profile Info & Verified Support (5 cols; 5g blue block removed) -->
       <div class="lg:col-span-5 flex flex-col gap-6">
-        
-        <!-- Live Allocation Card -->
-        <div class="bg-[#061C3D] text-white rounded-3xl p-7 sm:p-8 shadow-xl relative overflow-hidden">
-          <!-- Background Glow Effect -->
-          <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-blue-500/10 blur-2xl pointer-events-none"></div>
-          <div class="absolute -left-16 -bottom-16 w-56 h-56 rounded-full bg-[#D92534]/15 blur-2xl pointer-events-none"></div>
 
-          <div class="relative z-10">
-            <div class="flex items-center justify-between mb-4">
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-bold uppercase tracking-wider text-blue-200">
-                <span class="w-2 h-2 rounded-full bg-[#D92534]"></span>
-                Portfolio Allocation
-              </span>
-              <span class="text-xs font-semibold text-slate-300">USD Sovereign Pool</span>
+        <!-- 5e: Investment Commitment Details -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
+          <h2 class="text-lg font-extrabold text-[#061C3D] mb-3">Investment commitment details</h2>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 list-disc pl-5 leading-relaxed">
+            <li>Select the amount you wish to invest.</li>
+            <li>When you are done, click the tab <strong>“Make Transfer Now”</strong> located on the page and you will receive the confirmation receipt by Email or WhatsApp.</li>
+          </ul>
+        </div>
+
+        <!-- 5f: 7-Tier Investment Selection (Copied from Home Page, highlights pre-selected proposal tier) -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#061C3D]">Select your investment tier</h3>
+            <span id="selectedAmountPill" class="text-xs font-extrabold text-[#061C3D] bg-emerald-100 border border-emerald-300 px-3 py-1 rounded-full font-mono">$100 USD</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Your previously selected proposal tier is highlighted below. You may adjust it before transferring.</p>
+
+          <div class="space-y-2.5" id="paymentTierList">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- 5i: Investor Profile Information -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-xs">
+          <h3 class="text-base font-extrabold text-[#061C3D] mb-3 pb-2 border-b border-slate-100">Investor profile information</h3>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500 font-medium">Name</span>
+              <span id="payProfileName" class="font-bold text-[#061C3D] text-right">—</span>
             </div>
-
-            <!-- Amount Display -->
-            <div class="my-4">
-              <div class="text-4xl sm:text-5xl font-black tracking-tight text-white flex items-baseline gap-1" id="displayAmount">
-                $5,000<span class="text-2xl font-bold text-blue-200">.00</span>
-              </div>
-              <p class="text-xs text-blue-200/80 mt-1 font-medium">Principal committed to insured Haitian trade liquidity</p>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500 font-medium">Investor ID</span>
+              <span id="payProfileId" class="font-bold text-[#1d4ed8] font-mono text-right">—</span>
             </div>
-
-            <!-- Custom Allocation Input + Quick Presets -->
-            <div class="mt-6 pt-5 border-t border-white/10">
-              <div class="flex items-center justify-between mb-2">
-                <label for="customAllocationInput" class="block text-xs font-bold text-slate-300 uppercase tracking-wider">
-                  Enter Investment Amount
-                </label>
-                <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full uppercase tracking-wider">Custom Choice</span>
-              </div>
-              
-              <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 font-extrabold text-lg select-none">
-                  $
-                </span>
-                <input type="number" id="customAllocationInput" min="100" step="100" value="5000" placeholder="e.g. 5000"
-                  oninput="handleCustomAmountInput(this.value)"
-                  class="w-full h-12 pl-8 pr-16 text-base font-extrabold text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D92534] transition-all font-mono" />
-                <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-xs font-bold text-slate-400 font-mono select-none">
-                  USD
-                </span>
-              </div>
-
-              <!-- Quick Presets -->
-              <div class="mt-3">
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-[10px] font-bold text-slate-300 uppercase tracking-wider">Quick Amount Presets</span>
-                  <span class="text-[10px] text-blue-200/70">Or enter any amount above</span>
-                </div>
-                <div class="grid grid-cols-4 gap-2">
-                  <button type="button" onclick="setAllocationAmount(1000, this)"
-                    class="amount-tier-btn py-2 px-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition-all text-center cursor-pointer">
-                    $1,000
-                  </button>
-                  <button type="button" onclick="setAllocationAmount(5000, this)"
-                    class="amount-tier-btn py-2 px-2 rounded-xl text-xs font-bold bg-[#D92534] text-white shadow-sm transition-all text-center cursor-pointer is-active-tier">
-                    $5,000
-                  </button>
-                  <button type="button" onclick="setAllocationAmount(10000, this)"
-                    class="amount-tier-btn py-2 px-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition-all text-center cursor-pointer">
-                    $10,000
-                  </button>
-                  <button type="button" onclick="setAllocationAmount(25000, this)"
-                    class="amount-tier-btn py-2 px-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition-all text-center cursor-pointer">
-                    $25,000
-                  </button>
-                </div>
-              </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500 font-medium">Email</span>
+              <span id="payProfileEmail" class="font-semibold text-slate-800 text-right break-all">—</span>
             </div>
-
-            <!-- Pool Selection Dropdown -->
-            <div class="mt-5">
-              <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Targeted Development Pool</label>
-              <select id="poolSelect" onchange="calculateProjections()"
-                class="w-full h-11 px-3.5 text-xs font-semibold text-slate-900 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D92534]">
-                <option value="14.2" selected>Port-au-Prince Logistic Hub Fund (14.2% APR)</option>
-                <option value="13.5">Agricultural Crop Export Pool (13.5% APR)</option>
-                <option value="15.0">Haitian Sovereign Diaspora Infrastructure (15.0% APR)</option>
-              </select>
-            </div>
-
-            <!-- Calculation Metrics Box -->
-            <div class="mt-6 bg-[#08234D] border border-white/10 rounded-2xl p-4.5 space-y-3">
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-blue-200/80">Expected Annual Rate (APR)</span>
-                <span class="font-bold text-emerald-400 text-sm" id="metricApr">14.2% Fixed</span>
-              </div>
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-blue-200/80">Capital Lockup Term</span>
-                <span class="font-bold text-white">6 Months</span>
-              </div>
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-blue-200/80">Estimated Yield Return</span>
-                <span class="font-bold text-emerald-400 text-sm" id="metricYield">+$355.00 USD</span>
-              </div>
-              <div class="flex items-center justify-between text-xs border-t border-white/10 pt-2.5">
-                <span class="font-bold text-white">Estimated Maturity Payout</span>
-                <span class="font-extrabold text-base text-white" id="metricTotal">$5,355.00 USD</span>
-              </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500 font-medium">WhatsApp</span>
+              <span id="payProfileWhatsapp" class="font-semibold text-slate-800 text-right">—</span>
             </div>
           </div>
         </div>
 
-        <!-- Wire Transfer & Support Assist Card -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-8 shadow-xs">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#1E40AF] flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2" stroke-linecap="round"></path>
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-base font-bold text-[#061C3D]">Need Wiring Support?</h3>
-              <p class="text-xs text-slate-500">Dedicated assistance for Diaspora &amp; Corporate transfers</p>
-            </div>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed mb-5">
-            Our trade desk in Pétion-Ville verifies bank transfers directly with BNC and international correspondent banks. Reach our officer for transfers exceeding $50,000 USD.
+        <!-- 5m: Verified Diaspora support -->
+        <div class="bg-[#061C3D] rounded-3xl p-6 sm:p-7 text-white shadow-sm">
+          <h3 class="text-base font-bold mb-2">Verified Diaspora support</h3>
+          <p class="text-xs text-slate-300 leading-relaxed mb-4">
+            Our team in Port-au-Prince verifies bank transfers and card authorizations directly. Reach us via WhatsApp or Contact Us for assistance.
           </p>
           <div class="flex flex-wrap items-center gap-3">
-            <button type="button" data-ifc-route="contact.html"
-              class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-all cursor-pointer">
-              Contact Support
-            </button>
-            <a href="tel:+50928134400"
-              class="px-4 py-2.5 border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl transition-all">
-              +509 2813 4400
+            <a href="contact.html"
+              class="px-4 py-2.5 bg-white text-[#061C3D] hover:bg-slate-100 text-xs font-bold rounded-xl transition-all">
+              Contact Us
             </a>
+            <span class="px-4 py-2.5 border border-white/20 bg-white/10 text-white text-xs font-bold rounded-xl">
+              WhatsApp: +509 3701 9922
+            </span>
           </div>
         </div>
 
@@ -694,60 +701,136 @@
       }
     }
 
-    function handleCustomAmountInput(val) {
-      const num = parseFloat(val);
-      currentAmount = isNaN(num) || num <= 0 ? 0 : num;
-      
-      const formatted = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(currentAmount);
-      const parts = formatted.split('.');
-      const mainPart = parts[0];
-      const decPart = parts[1] || '00';
-      document.getElementById('displayAmount').innerHTML = `${mainPart}<span class="text-2xl font-bold text-blue-200">.${decPart}</span>`;
+    const PAY_TIERS = [
+      { tier: 1, label: '$10 - $200', min: 10, max: 200, defaultAmount: 100, step: 10 },
+      { tier: 2, label: '$220 - $500', min: 220, max: 500, defaultAmount: 350, step: 20 },
+      { tier: 3, label: '$520 - $1,000', min: 520, max: 1000, defaultAmount: 750, step: 25 },
+      { tier: 4, label: '$1,020 - $1,500', min: 1020, max: 1500, defaultAmount: 1250, step: 50 },
+      { tier: 5, label: '$1,520 - $3,000', min: 1520, max: 3000, defaultAmount: 2000, step: 100 },
+      { tier: 6, label: '$3,020 - $5,000', min: 3020, max: 5000, defaultAmount: 4000, step: 100 },
+      { tier: 7, label: 'Custom amount', min: 10, max: 999999999, defaultAmount: 5500, step: 100, isCustom: true }
+    ];
 
-      // Sync preset buttons
-      document.querySelectorAll('.amount-tier-btn').forEach(b => {
-        const btnVal = parseFloat(b.textContent.replace(/[^0-9]/g, ''));
-        if (btnVal === currentAmount) {
-          b.className = 'amount-tier-btn py-2 px-2 rounded-xl text-xs font-bold bg-[#D92534] text-white shadow-sm transition-all text-center cursor-pointer is-active-tier';
-        } else {
-          b.className = 'amount-tier-btn py-2 px-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition-all text-center cursor-pointer';
-        }
-      });
+    let selectedPayTierIdx = 0;
+    const payTierAmounts = PAY_TIERS.map(t => t.defaultAmount);
+    let payHoldTimer = null;
+    let payHoldInterval = null;
 
-      calculateProjections();
+    function stopPayHold() {
+      if (payHoldTimer) { clearTimeout(payHoldTimer); payHoldTimer = null; }
+      if (payHoldInterval) { clearInterval(payHoldInterval); payHoldInterval = null; }
     }
 
-    function setAllocationAmount(val, btn) {
-      currentAmount = val;
-      const inputEl = document.getElementById('customAllocationInput');
-      if (inputEl) inputEl.value = val;
-
-      document.querySelectorAll('.amount-tier-btn').forEach(b => {
-        b.className = 'amount-tier-btn py-2 px-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition-all text-center cursor-pointer';
-      });
-      if (btn) {
-        btn.className = 'amount-tier-btn py-2 px-2 rounded-xl text-xs font-bold bg-[#D92534] text-white shadow-sm transition-all text-center cursor-pointer is-active-tier';
+    function updateSelectedAmountUI() {
+      currentAmount = Number(payTierAmounts[selectedPayTierIdx] || 100);
+      const pill = document.getElementById('selectedAmountPill');
+      if (pill) {
+        pill.textContent = `${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(currentAmount)} USD`;
       }
-
-      const formatted = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(val);
-      const parts = formatted.split('.');
-      document.getElementById('displayAmount').innerHTML = `${parts[0]}<span class="text-2xl font-bold text-blue-200">.${parts[1] || '00'}</span>`;
-
-      calculateProjections();
     }
 
-    function calculateProjections() {
-      const select = document.getElementById('poolSelect');
-      const rate = parseFloat(select?.value) || 14.2;
-      document.getElementById('metricApr').textContent = `${rate.toFixed(1)}% Fixed`;
-
-      // 6 month return = amount * (rate / 100) * 0.5
-      const sixMonthYield = currentAmount * (rate / 100) * 0.5;
-      const totalPayout = currentAmount + sixMonthYield;
-
-      document.getElementById('metricYield').textContent = `+${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(sixMonthYield)} USD`;
-      document.getElementById('metricTotal').textContent = `${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(totalPayout)} USD`;
+    function adjustPayTier(idx, delta, markDirty = true) {
+      const t = PAY_TIERS[idx];
+      let next = Number(payTierAmounts[idx]) + delta * t.step;
+      if (next < t.min) next = t.min;
+      if (next > t.max) next = t.max;
+      payTierAmounts[idx] = next;
+      selectedPayTierIdx = idx;
+      if (markDirty) window.IFC_HAS_UNSAVED_CHANGES = true;
+      renderPaymentTiers();
+      updateSelectedAmountUI();
     }
+
+    function renderPaymentTiers() {
+      const container = document.getElementById('paymentTierList');
+      if (!container) return;
+      const fmt0 = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+
+      container.innerHTML = PAY_TIERS.map((t, idx) => {
+        const isSel = selectedPayTierIdx === idx;
+        const amt = payTierAmounts[idx];
+        return `
+          <div class="ifc-tier-box rounded-xl px-3.5 py-2.5 cursor-pointer flex items-center justify-between gap-2 ${isSel ? 'is-selected' : ''}" data-pay-tier="${idx}" role="checkbox" aria-checked="${isSel}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="ifc-check-box" aria-hidden="true">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+              <span class="text-xs sm:text-sm font-extrabold text-[#061C3D]">${t.tier}. ${t.label}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+              ${t.isCustom ? `
+                <div class="flex items-center bg-white border border-slate-400 rounded-lg px-2 py-0.5">
+                  <span class="text-xs font-bold text-slate-600 mr-0.5">$</span>
+                  <input type="number" min="10" step="10" value="${amt}" data-pay-custom="${idx}" class="w-16 text-xs font-extrabold text-[#061C3D] bg-transparent outline-none font-mono" />
+                </div>
+              ` : `
+                <span class="px-2 py-0.5 rounded-lg bg-white/90 border border-emerald-400 text-xs font-extrabold text-[#061C3D] font-mono min-w-[64px] text-center">
+                  ${fmt0(amt)}
+                </span>
+              `}
+              <div class="flex flex-col gap-0.5">
+                <button type="button" class="ifc-arrow-btn" data-pay-arrow="up" data-idx="${idx}" aria-label="Increase amount">
+                  <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="ifc-arrow-btn" data-pay-arrow="down" data-idx="${idx}" aria-label="Decrease amount">
+                  <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-pay-tier]').forEach(row => {
+        const idx = Number(row.getAttribute('data-pay-tier'));
+        row.addEventListener('click', () => {
+          selectedPayTierIdx = idx;
+          window.IFC_HAS_UNSAVED_CHANGES = true;
+          renderPaymentTiers();
+          updateSelectedAmountUI();
+        });
+      });
+
+      container.querySelectorAll('[data-pay-custom]').forEach(inp => {
+        const idx = Number(inp.getAttribute('data-pay-custom'));
+        inp.addEventListener('input', () => {
+          const val = parseFloat(inp.value);
+          payTierAmounts[idx] = isNaN(val) || val < 10 ? 10 : val;
+          selectedPayTierIdx = idx;
+          window.IFC_HAS_UNSAVED_CHANGES = true;
+          updateSelectedAmountUI();
+        });
+      });
+
+      container.querySelectorAll('[data-pay-arrow]').forEach(btn => {
+        const idx = Number(btn.getAttribute('data-idx'));
+        const delta = btn.getAttribute('data-pay-arrow') === 'up' ? 1 : -1;
+        const start = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          adjustPayTier(idx, delta, true);
+          stopPayHold();
+          payHoldTimer = setTimeout(() => {
+            payHoldInterval = setInterval(() => adjustPayTier(idx, delta, true), 65);
+          }, 260);
+        };
+        btn.addEventListener('mousedown', start);
+        btn.addEventListener('touchstart', start, { passive: false });
+        btn.addEventListener('mouseup', stopPayHold);
+        btn.addEventListener('mouseleave', stopPayHold);
+        btn.addEventListener('touchend', stopPayHold);
+      });
+    }
+
+    window.addEventListener('mouseup', stopPayHold);
+    renderPaymentTiers();
+    updateSelectedAmountUI();
+
+    document.getElementById('paymentForm')?.addEventListener('input', () => {
+      window.IFC_HAS_UNSAVED_CHANGES = true;
+    });
 
     // Saved Cards Management
     function renderSavedCards(cards) {
@@ -1283,6 +1366,36 @@
             const cleanId = currentUserProfile.investorId.replace(/[^a-zA-Z0-9]/g, '');
             wireIban.textContent = `HT02-BNCD-0819-2026-${cleanId}`;
           }
+
+          // Populate 5i: Investor profile information card
+          if (document.getElementById('payProfileName')) {
+            document.getElementById('payProfileName').textContent = `${currentUserProfile.firstName} ${currentUserProfile.lastName}`.trim();
+          }
+          if (document.getElementById('payProfileId')) {
+            document.getElementById('payProfileId').textContent = currentUserProfile.investorId || '—';
+          }
+          if (document.getElementById('payProfileEmail')) {
+            document.getElementById('payProfileEmail').textContent = currentUserProfile.email || '—';
+          }
+          if (document.getElementById('payProfileWhatsapp')) {
+            document.getElementById('payProfileWhatsapp').textContent = currentUserProfile.whatsapp || currentUserProfile.phone || '—';
+          }
+
+          // 5f: Auto-highlight previously selected proposal tier & amount from profile
+          const pledge = currentUserProfile.pledge || {};
+          const pLabel = String(pledge.rangeLabel || '').toLowerCase();
+          const pAmount = Number(pledge.amount || pledge.min || 0);
+          let matchedIdx = PAY_TIERS.findIndex(t => pLabel && pLabel.includes(t.label.toLowerCase()));
+          if (matchedIdx === -1 && pAmount > 0) {
+            matchedIdx = PAY_TIERS.findIndex(t => !t.isCustom && pAmount >= t.min && pAmount <= t.max);
+            if (matchedIdx === -1) matchedIdx = 6; // Custom amount
+          }
+          if (matchedIdx >= 0) {
+            selectedPayTierIdx = matchedIdx;
+            if (pAmount >= 10) payTierAmounts[matchedIdx] = pAmount;
+            renderPaymentTiers();
+            updateSelectedAmountUI();
+          }
         }
 
         // Fetch saved cards for this investor
@@ -1313,10 +1426,8 @@
       const text = document.getElementById('submitBtnText');
       const arrow = document.getElementById('submitBtnArrow');
 
-      if (currentAmount < 100) {
-        alert('Please enter an investment amount of at least $100 USD.');
-        const inputEl = document.getElementById('customAllocationInput');
-        if (inputEl) inputEl.focus();
+      if (currentAmount < 10) {
+        alert('Please select or enter an investment amount of at least $10 USD.');
         return;
       }
 
@@ -1400,9 +1511,10 @@
 
         sessionStorage.setItem('ifc_last_investment', JSON.stringify(result.data));
         sessionStorage.setItem('ifc_last_amount', currentAmount);
+        window.IFC_HAS_UNSAVED_CHANGES = false;
 
         btn.className = 'w-full h-14 bg-emerald-600 text-white font-extrabold text-base rounded-2xl transition-all flex items-center justify-center gap-2';
-        text.innerHTML = '<span>Escrow Deposit Confirmed ✓</span>';
+        text.innerHTML = '<span>Transfer Confirmed ✓</span>';
 
         setTimeout(() => {
           window.location.href = 'payment-received.html';
@@ -1410,12 +1522,12 @@
 
       } catch (err) {
         console.error('Investment error:', err);
-        alert('Payment Authorization Error: ' + err.message);
+        alert('Transfer Authorization Error: ' + err.message);
 
         btn.disabled = false;
         btn.className = 'w-full h-14 bg-[#D92534] hover:bg-[#B91C1C] text-white font-extrabold text-base rounded-2xl transition-all shadow-md cursor-pointer flex items-center justify-center gap-2 group';
         if (arrow) arrow.classList.remove('hidden');
-        text.textContent = 'Authorise Security Deposit & Transfer';
+        text.textContent = 'Make Transfer Now';
       }
     }
 

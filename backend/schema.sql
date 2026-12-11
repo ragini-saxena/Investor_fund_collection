@@ -15,15 +15,17 @@ CREATE TABLE IF NOT EXISTS investors (
   whatsapp            VARCHAR(30)   NOT NULL,
   phone               VARCHAR(30)   NULL,
 
-  pledge_range_label  VARCHAR(40)   NOT NULL,
+  pledge_range_label  VARCHAR(60)   NOT NULL,
   pledge_min          DECIMAL(12,2) NOT NULL,
   pledge_max          DECIMAL(12,2) NOT NULL,
+  pledge_amount       DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  preferred_language  VARCHAR(20)   NOT NULL DEFAULT 'English',
 
   is_investor         BOOLEAN NOT NULL DEFAULT FALSE,
-  total_invested       DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  total_invested      DECIMAL(12,2) NOT NULL DEFAULT 0.00,
 
-  created_at           DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at            DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+  created_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
                          ON UPDATE CURRENT_TIMESTAMP,
 
   INDEX idx_email (email),
@@ -55,7 +57,7 @@ CREATE TABLE IF NOT EXISTS investments (
   payment_method      VARCHAR(50)   NOT NULL,
   payment_reference   VARCHAR(100)  NULL,
   covenant_number     VARCHAR(50)   NOT NULL,
-  status              VARCHAR(30)   NOT NULL DEFAULT 'active',
+  status              VARCHAR(30)   NOT NULL DEFAULT 'pending',
   created_at          DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at          DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP
                        ON UPDATE CURRENT_TIMESTAMP,
@@ -81,3 +83,30 @@ CREATE TABLE IF NOT EXISTS saved_cards (
   INDEX idx_card_investor (investor_id)
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS investor_messages (
+  id                  INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  investor_id         VARCHAR(20)   NULL,
+  sender_name         VARCHAR(150)  NOT NULL,
+  sender_contact      VARCHAR(191)  NOT NULL,
+  channel             ENUM('email', 'whatsapp') NOT NULL DEFAULT 'email',
+  direction           ENUM('inbound', 'outbound') NOT NULL DEFAULT 'inbound',
+  subject             VARCHAR(255)  NULL,
+  body                TEXT          NOT NULL,
+  is_read             BOOLEAN       NOT NULL DEFAULT FALSE,
+  created_at          DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+  INDEX idx_msg_channel (channel),
+  INDEX idx_msg_investor (investor_id),
+  INDEX idx_msg_read (is_read)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS message_templates (
+  id                  INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title               VARCHAR(150)  NOT NULL,
+  channel             ENUM('email', 'whatsapp', 'both') NOT NULL DEFAULT 'both',
+  subject             VARCHAR(255)  NULL,
+  body                TEXT          NOT NULL,
+  created_at          DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at          DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP
+                       ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;

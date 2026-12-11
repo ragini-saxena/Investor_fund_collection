@@ -18,15 +18,26 @@ const toPublicProfile = (row) => {
         pledge: {
             rangeLabel: row.pledge_range_label,
             min: Number(row.pledge_min),
-            max: Number(row.pledge_max)
+            max: Number(row.pledge_max),
+            amount: Number(row.pledge_amount || row.pledge_min || 0)
         },
+        preferredLanguage: row.preferred_language || "English",
         isInvestor: !!row.is_investor,
         totalInvested: Number(row.total_invested),
         createdAt: row.created_at
     }
 }
 
-export const registerInvestor = async ({ firstName, lastName, email, whatsapp, phone, pledgeRangeLabel }) => {
+export const registerInvestor = async ({
+    firstName,
+    lastName,
+    email,
+    whatsapp,
+    phone,
+    pledgeRangeLabel,
+    pledgeAmount = null,
+    preferredLanguage = "English"
+}) => {
     const existingInvestor = await investorQueries.findInvestorByEmail(email)
 
     if (existingInvestor) {
@@ -37,7 +48,7 @@ export const registerInvestor = async ({ firstName, lastName, email, whatsapp, p
         )
     }
 
-    const range = findPledgeRangeByLabel(pledgeRangeLabel)
+    const range = findPledgeRangeByLabel(pledgeRangeLabel, pledgeAmount)
     if (!range) {
         throw new ApiError(
             422,
@@ -45,6 +56,10 @@ export const registerInvestor = async ({ firstName, lastName, email, whatsapp, p
             "pledgeRangeLabel is not a recognized pledge tier"
         )
     }
+
+    const resolvedAmount = Number(pledgeAmount) >= 10
+        ? Number(pledgeAmount)
+        : Number(range.defaultAmount || range.min || 0);
 
     const investor = await runInTransaction(async (connection) => {
         const nextNumber = await investorQueries.reserveNextInvestorNumber(connection)
@@ -60,7 +75,9 @@ export const registerInvestor = async ({ firstName, lastName, email, whatsapp, p
                 investorId,
                 pledgeRangeLabel: range.label,
                 pledgeMin: range.min,
-                pledgeMax: range.max
+                pledgeMax: range.max,
+                pledgeAmount: resolvedAmount,
+                preferredLanguage: preferredLanguage || "English"
             },
             connection
         )
@@ -76,6 +93,52 @@ export const registerInvestor = async ({ firstName, lastName, email, whatsapp, p
         message: "Registration received. Your investor ID has been generated."
     }
 }
+
+export const updateMyProfile = async (investorId, {
+    firstName,
+    lastName,
+    email,
+    whatsapp,
+    phone,
+    preferredLanguage,
+    pledgeRangeLabel,
+    pledgeAmount
+}) => {
+    const investor = await investorQueries.findInvestorByInvestorId(investorId);
+    if (!investor) {
+        throw new ApiError(404, "INVESTOR_NOT_FOUND", "Investor account not found");
+    }
+
+    let rangeFields = {};
+    if (pledgeRangeLabel !== undefined) {
+        const range = findPledgeRangeByLabel(pledgeRangeLabel, pledgeAmount);
+        if (!range) {
+            throw new ApiError(422, "INVALID_PLEDGE_RANGE", "pledgeRangeLabel is not a recognized pledge tier");
+        }
+        rangeFields = {
+            pledgeRangeLabel: range.label,
+            pledgeMin: range.min,
+            pledgeMax: range.max,
+            pledgeAmount: Number(pledgeAmount) >= 10 ? Number(pledgeAmount) : Number(range.defaultAmount || range.min || 0)
+        };
+    } else if (pledgeAmount !== undefined && Number(pledgeAmount) >= 10) {
+        rangeFields = { pledgeAmount: Number(pledgeAmount) };
+    }
+
+    await investorQueries.updateInvestorProfile({
+        investorId,
+        firstName,
+        lastName,
+        email,
+        whatsapp,
+        phone,
+        preferredLanguage,
+        ...rangeFields
+    });
+
+    const updated = await investorQueries.findInvestorByInvestorId(investorId);
+    return toPublicProfile(updated);
+};
 
 export const loginInvestor = async ({ investorId, contactInfo }) => {
     const cleanId = String(investorId || "").trim();
@@ -680,22 +743,105 @@ export const getAdminDashboardData = async () => {
         { week: "Wk 8", visits: 610, volume: 95000 }
     ];
 
+    const totalFundsPending = Number(metrics.investments.total_funds_pending || 0);
+    const totalFundsReceived = Number(metrics.investments.total_funds_received || 0);
+    const totalInvestment = totalFundsPending + totalFundsReceived;
+
     return {
         metrics: {
             totalVisitors: 8420,
-            potentialInvestors: Number(metrics.investors.potential_investors || 0), // those actually doing investments
-            registeredInvestors: Number(metrics.investors.total_investors || 0), // all signed up users in DB
-            totalInvestors: Number(metrics.investors.total_investors || 0), // all signed up users in DB
-            activeInvestors: Number(metrics.investors.potential_investors || 0),
-            totalFundsReceived: Number(metrics.investments.total_funds_received || 0), // overall sum of all investments done by all investors
-            approvedFunds: Number(metrics.investments.approved_funds || 0),
-            pendingFunds: Number(metrics.investments.pending_funds || 0),
+            totalRegisteredUsers: Number(metrics.investors.total_registered_users || 0),
+            potentialInvestors: Number(metrics.investors.potential_investors_count || 0),
+            potentialInvestment: Number(metrics.investors.potential_investment_sum || 0),
+            totalInvestors: Number(metrics.investors.completed_investors_count || 0),
+            registeredInvestors: Number(metrics.investors.total_registered_users || 0),
+            totalFundsPending,
+            totalFundsReceived,
+            totalInvestment,
+            approvedFunds: totalFundsReceived,
+            pendingFunds: totalFundsPending,
             pendingApprovalsCount: Number(metrics.investments.pending_approvals_count || 0),
-            totalTransactions: Number(metrics.investments.total_transactions || 0)
+            totalTransactions: Number(metrics.investments.total_transactions || 0),
+            unreadEmail: Number(metrics.unread?.unread_email || 0),
+            unreadWhatsapp: Number(metrics.unread?.unread_whatsapp || 0)
         },
         weeklyStats,
         recentInvestments
     };
+};
+
+// ────────────────────────────────────────────────────────────────
+// Messaging (Email & WhatsApp) and Templates Service
+// ────────────────────────────────────────────────────────────────
+export const submitContactInquiry = async ({ firstName, lastName, email, phone, subject, message, channel = "email" }) => {
+    const existing = email ? await investorQueries.findInvestorByEmail(email) : null;
+    const saved = await investorQueries.createMessage({
+        investorId: existing?.investor_id || null,
+        senderName: `${firstName || ""} ${lastName || ""}`.trim() || "Website Visitor",
+        senderContact: channel === "whatsapp" ? (phone || email) : (email || phone),
+        channel,
+        direction: "inbound",
+        subject: subject || "Website Contact Inquiry",
+        body: message,
+        isRead: false
+    });
+    return saved;
+};
+
+export const getAdminMessages = async (channel = "all") => {
+    const messages = await investorQueries.getMessagesByChannel(channel);
+    const unreadCounts = await investorQueries.getUnreadCounts();
+    return { messages, unreadCounts };
+};
+
+export const getAdminContactHistory = async ({ investorId, senderContact }) => {
+    return investorQueries.getMessageHistoryForContact({ investorId, senderContact });
+};
+
+export const sendAdminMessage = async ({ investorId, senderName, senderContact, channel = "email", subject, body }) => {
+    if (!body || !String(body).trim()) {
+        throw new ApiError(400, "EMPTY_MESSAGE", "Message body cannot be empty");
+    }
+    return investorQueries.createMessage({
+        investorId: investorId || null,
+        senderName: senderName || "Investor",
+        senderContact: senderContact || "",
+        channel,
+        direction: "outbound",
+        subject: subject || (channel === "whatsapp" ? "WhatsApp Reply" : "Message from Investors Funds Collection S.A."),
+        body: String(body).trim(),
+        isRead: true
+    });
+};
+
+export const markAdminMessageRead = async (id) => {
+    const ok = await investorQueries.markMessageRead(Number(id));
+    if (!ok) {
+        throw new ApiError(404, "MESSAGE_NOT_FOUND", "Message not found");
+    }
+    return { success: true };
+};
+
+export const getAdminTemplates = async () => {
+    return investorQueries.getMessageTemplates();
+};
+
+export const saveAdminTemplate = async ({ id, title, channel = "both", subject = "", body }) => {
+    if (!title || !body) {
+        throw new ApiError(400, "INVALID_TEMPLATE", "Template title and body are required");
+    }
+    if (id) {
+        const updated = await investorQueries.updateMessageTemplate({ id: Number(id), title, channel, subject, body });
+        if (!updated) throw new ApiError(404, "TEMPLATE_NOT_FOUND", "Template not found");
+        return updated;
+    }
+    return investorQueries.createMessageTemplate({ title, channel, subject, body });
+};
+
+export const removeAdminTemplate = async (id) => {
+    const ok = await investorQueries.deleteMessageTemplate(Number(id));
+    if (!ok) throw new ApiError(404, "TEMPLATE_NOT_FOUND", "Template not found");
+    return { success: true };
 };
 
 export const getAdminInvestorsList = async () => {

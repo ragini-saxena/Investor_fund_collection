@@ -973,11 +973,75 @@
 
   const MONTHS = {
     Français: { January: 'janvier', February: 'février', March: 'mars', April: 'avril', May: 'mai', June: 'juin', July: 'juillet', August: 'août', September: 'septembre', October: 'octobre', November: 'novembre', December: 'décembre' },
-    Creole: { January: 'Janvye', February: 'Fevriye', March: 'Mas', April: 'Avril', May: 'Me', June: 'Jen', July: 'Jiyè', August: 'Out', September: 'Septanm', October: 'Oktòb', November: 'Novanm', December: 'Desanm' }
+    Creole: { January: 'Janvye', February: 'Fevriye', March: 'Mas', April: 'Avril', May: 'Me', June: 'Jen', July: 'Jiyè', August: 'Out', September: 'Septanm', October: 'Oktòb', November: 'Novanm', December: 'Desanm' },
+    Español: { January: 'enero', February: 'febrero', March: 'marzo', April: 'abril', May: 'mayo', June: 'junio', July: 'julio', August: 'agosto', September: 'septiembre', October: 'octubre', November: 'noviembre', December: 'diciembre' }
   };
+
+  const ES = {
+    "Home": "Inicio",
+    "Share": "Compartir",
+    "Contact Us": "Contáctenos",
+    "Login": "Iniciar sesión",
+    "Log In": "Iniciar sesión",
+    "Log Out": "Cerrar sesión",
+    "Logout": "Cerrar sesión",
+    "Dashboard": "Panel",
+    "My Profile": "Mi Perfil",
+    "Make Investment": "Hacer Inversión",
+    "Make Your Investment": "Haga Su Inversión",
+    "Submit Investment Proposal": "Enviar Propuesta de Inversión",
+    "Make Transfer Now": "Realizar Transferencia Ahora",
+    "Transfer Funds Now": "Transferir Fondos Ahora",
+    "Investor Login": "Acceso de Inversor",
+    "Enter Secure Portal": "Ingresar al Portal Seguro",
+    "Message from G. P.": "Mensaje de G. P.",
+    "Official statement": "Declaración oficial",
+    "Investment commitment details": "Detalles del compromiso de inversión",
+    "Select your investment tier": "Seleccione su nivel de inversión",
+    "Custom amount": "Monto personalizado",
+    "Investor Profile Information": "Información del Perfil del Inversor",
+    "Ready to submit Investment Proposal": "Listo para enviar la Propuesta de Inversión",
+    "Port-au-Prince, Haiti": "Puerto Príncipe, Haití",
+    "Creole": "Criollo",
+    "Français": "Francés",
+    "English": "Inglés",
+    "Español": "Español",
+    "Personal Information": "Información Personal",
+    "Investment Information": "Información de Inversión",
+    "Communication Channels": "Canales de Comunicación",
+    "Funds & Payments History": "Historial de Fondos y Transferencias",
+    "Your Signed Covenants": "Sus Convenios Firmados",
+    "Current Active Portfolio": "Cartera Activa Actual",
+    "Pending Investments": "Inversiones Pendientes",
+    "Cumulative Lifetime Funds": "Fondos Acumulados Totales",
+    "Latest Investment Date": "Fecha de Última Inversión",
+    "Account Status": "Estado de Cuenta",
+    "Verified Account Support": "Soporte de Cuenta Verificado",
+    "Verified Diaspora support": "Soporte Verificado de la Diáspora",
+    "Approved": "Aprobado",
+    "Pending": "Pendiente",
+    "Welcome to the investment page": "Bienvenido a la página de inversión",
+    "Investors news and updates": "Noticias y actualizaciones para inversores",
+    "Select a preferred language on the toolbar to continue": "Seleccione un idioma preferido en la barra de herramientas para continuar",
+    "Make an investment selection to continue": "Seleccione una opción de inversión para continuar"
+  };
+
+  const ESW = {
+    "home": "inicio", "share": "compartir", "contact": "contacto", "us": "nosotros",
+    "login": "acceso", "dashboard": "panel", "profile": "perfil", "investment": "inversión",
+    "amount": "monto", "custom": "personalizado", "submit": "enviar", "proposal": "propuesta",
+    "investor": "inversor", "investors": "inversores", "message": "mensaje", "send": "enviar",
+    "email": "correo", "whatsapp": "whatsapp", "first": "nombre", "last": "apellido",
+    "name": "nombre", "status": "estado", "approved": "aprobado", "pending": "pendiente",
+    "save": "guardar", "edit": "editar", "cancel": "cancelar", "back": "volver",
+    "date": "fecha", "total": "total", "funds": "fondos", "transfer": "transferencia",
+    "security": "seguridad", "support": "soporte", "haiti": "haití", "diaspora": "diáspora",
+    "thank": "gracias", "you": "usted", "please": "por favor", "select": "seleccione"
+  };
+
   function translateDates(s, lang) { const m = MONTHS[lang]; if (!m) return s; Object.keys(m).forEach(k => { s = s.replace(new RegExp('\\b' + k + '\\b', 'gi'), m[k]); }); return s; }
-  const maps = { English: {}, Français: FR, Creole: HT };
-  const words = { Français: FRW, Creole: HTW };
+  const maps = { English: {}, Français: FR, Creole: HT, Español: ES };
+  const words = { Français: FRW, Creole: HTW, Español: ESW };
   const originalText = new WeakMap();
   const originalAttrs = new WeakMap();
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'CODE', 'PRE']);
@@ -1017,24 +1081,49 @@
       ['placeholder', 'aria-label', 'title'].forEach(a => { if (el.hasAttribute(a)) { if (!originalAttrs.has(el)) originalAttrs.set(el, {}); const o = originalAttrs.get(el); if (o[a] === undefined) o[a] = el.getAttribute(a); const orig = o[a]; const map = maps[lang] || {}; el.setAttribute(a, map[orig] || translateDates(orig.replace(/[A-Za-z][A-Za-z’'-]*/g, w => (words[lang] || {})[w.toLowerCase()] || w), lang)); } });
     });
   }
-  function select(lang) {
+  function select(lang, explicit = false) {
     if (!maps[lang]) lang = 'English';
     walk(lang);
-    document.documentElement.lang = lang === 'Français' ? 'fr' : lang === 'Creole' ? 'ht' : 'en';
+    document.documentElement.lang = lang === 'Français' ? 'fr' : lang === 'Creole' ? 'ht' : lang === 'Español' ? 'es' : 'en';
     localStorage.setItem('ifcLanguage', lang);
+    if (explicit) {
+      localStorage.setItem('ifcLanguageChosen', '1');
+      // If investor is already logged in, persist language preference in backend DB as well
+      const token = localStorage.getItem('ifc_access_token');
+      const role = localStorage.getItem('ifc_role');
+      if (token && role !== 'admin') {
+        const apiBase = window.IFC_API_BASE_URL || 'http://localhost:4000/api/v1/investors';
+        fetch(`${apiBase}/me`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          body: JSON.stringify({ preferredLanguage: lang })
+        }).catch(() => {});
+      }
+      window.dispatchEvent(new CustomEvent('ifc:languageChanged', { detail: { lang } }));
+    }
     document.querySelectorAll('[data-ifc-lang]').forEach(b => {
       const active = b.getAttribute('data-ifc-lang') === lang;
       b.classList.toggle('is-selected', active); b.classList.toggle('selected', active); b.setAttribute('aria-pressed', String(active));
     });
   }
   function init() {
-    document.querySelectorAll('[data-ifc-lang]').forEach(b => b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); select(b.getAttribute('data-ifc-lang')); }));
+    document.querySelectorAll('[data-ifc-lang]').forEach(b => {
+      if (b.dataset.ifcLangBound) return;
+      b.dataset.ifcLangBound = '1';
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        select(b.getAttribute('data-ifc-lang'), true);
+      });
+    });
     const saved = localStorage.getItem('ifcLanguage') || 'English';
-    select(saved);
+    select(saved, false);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.IFCTranslate = {
     select,
-    init
+    init,
+    getLanguage: () => localStorage.getItem('ifcLanguage') || 'English',
+    hasChosenLanguage: () => localStorage.getItem('ifcLanguageChosen') === '1'
   };
 })();

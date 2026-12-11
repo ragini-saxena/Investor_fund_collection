@@ -3,120 +3,36 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Investor Login - Investors Funds Collection S.A.</title>
-  <meta name="description" content="Secure access to your short-term high-yield account at Investors Funds Collection S.A." />
+  <title>Investor Login - Investment Funds Collection S.A.</title>
+  <meta name="description" content="Secure access to your short-term high-yield account at Investment Funds Collection S.A." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style id="ifc-language-toolbar">
-    .ifc-language-toolbar {
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      padding: 6px 8px;
-      background: rgba(255, 255, 255, .96);
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(6, 28, 61, .10);
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: rgb(221, 234, 240); /* 2a: RGB 221-234-240 */
     }
 
-    .ifc-language-option {
-      width: 82px;
-      min-width: 82px;
-      border: 1px solid #dbe3ee;
-      background: #fff;
-      color: #475569;
-      border-radius: 8px;
-      padding: 6px 7px 7px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-      transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
-      font: 700 11px/1.1 Arial, sans-serif;
+    .ifc-login-card {
+      background-color: #ffffff;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .ifc-language-option:hover {
-      background: #eef5ff;
-      border-color: #8fb5e8;
-      color: #061c3d;
-      transform: translateY(-1px);
-    }
-
-    .ifc-language-option.is-selected {
-      background: #061c3d;
-      border-color: #061c3d;
-      color: #fff;
-    }
-
-    .ifc-flag {
-      width: 34px;
-      height: 24px;
-      border-radius: 3px;
-      overflow: hidden;
-      display: block;
-      position: relative;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
-    }
-
-    .ifc-flag.ht {
-      background: linear-gradient(to bottom, #0038a8 0 50%, #d21034 50% 100%);
-    }
-
-    .ifc-flag.fr {
-      background: linear-gradient(to right, #0055a4 0 33.33%, #fff 33.33% 66.66%, #ef4135 66.66% 100%);
-    }
-
-    .ifc-flag.us {
-      background: repeating-linear-gradient(to bottom, #b22234 0 9%, #fff 9% 18%);
-    }
-
-    .ifc-flag.us:before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 48%;
-      height: 54%;
-      background: #3c3b6e;
-    }
-
-    .ifc-flag.us:after {
-      content: "";
-      position: absolute;
-      left: 5px;
-      top: 3px;
-      width: 2px;
-      height: 2px;
-      background: #fff;
-      box-shadow:
-        6px 0 #fff, 12px 0 #fff, 18px 0 #fff,
-        3px 4px #fff, 9px 4px #fff, 15px 4px #fff,
-        21px 4px #fff, 6px 8px #fff, 12px 8px #fff, 18px 8px #fff;
-    }
-
-    @media(max-width:700px) {
-      .ifc-language-toolbar {
-        gap: 5px;
-        padding: 5px;
-      }
-
-      .ifc-language-option {
-        width: 68px;
-        min-width: 68px;
-      }
+    /* 2b: Login pop-up / card when selected/active background color RGB 212-252-242 */
+    .ifc-login-card:focus-within,
+    .ifc-login-card.is-selected {
+      background-color: rgb(212, 252, 242);
     }
   </style>
 </head>
-<body class="bg-[#F8FAFC] text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
   <div data-include="header"></div>
 
   <main class="flex-1 py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-    <div class="w-full max-w-[500px]">
-      <section class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/90 shadow-sm">
+    <div class="w-full max-w-[480px]">
+      <section class="ifc-login-card rounded-3xl p-8 sm:p-11 border border-slate-200/90 shadow-lg" id="loginCardBox">
         <div class="flex justify-center mb-5">
           <div class="w-14 h-14 rounded-2xl bg-[#061C3D] p-2 flex items-center justify-center shadow-xs">
             <div class="w-full h-full rounded-sm flex overflow-hidden border border-white/20">
@@ -127,29 +43,30 @@
         </div>
 
         <h1 class="text-2xl sm:text-3xl font-extrabold text-[#061C3D] text-center tracking-tight mb-2">Investor Login</h1>
-        <p class="text-slate-500 text-xs sm:text-sm text-center leading-relaxed mb-8">Secure access to your short-term high-yield account.</p>
+        <p class="text-slate-600 text-xs sm:text-sm text-center leading-relaxed mb-8">Secure access to your short-term high-yield account.</p>
 
         <form class="space-y-5" id="portalLoginForm" novalidate>
+          <!-- 2c: Top block with "Investor ID" inside (no external label) -->
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" for="investorId">INVESTOR ID NUMBER</label>
             <div class="relative">
               <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400" aria-hidden="true">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
               </div>
-              <input class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 form-input-bg text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20 focus:border-[#061C3D] transition-all" id="investorId" name="investorId" placeholder="e.g. IFC-9827-HT" autocomplete="username" required type="text" />
+              <input class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-800 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/25 focus:border-[#061C3D] transition-all" id="investorId" name="investorId" placeholder="Investor ID" aria-label="Investor ID" autocomplete="username" required type="text" />
             </div>
           </div>
 
+          <!-- 2d: Bottom block with "Email / WhatsApp" inside (no external label) -->
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" for="contactInfo">EMAIL, WHATSAPP OR PHONE</label>
             <div class="relative">
               <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400" aria-hidden="true">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
               </div>
-              <input class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 form-input-bg text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/20 focus:border-[#061C3D] transition-all" id="contactInfo" name="contactInfo" placeholder="e.g. investor@example.com or +509 ..." autocomplete="email" required type="text" />
+              <input class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-800 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#061C3D]/25 focus:border-[#061C3D] transition-all" id="contactInfo" name="contactInfo" placeholder="Email / WhatsApp" aria-label="Email / WhatsApp" autocomplete="email" required type="text" />
             </div>
           </div>
 
+          <!-- 2e: Enter Secure Portal button in red/blue -->
           <div class="pt-2">
             <button class="w-full py-3.5 px-6 rounded-xl bg-[#D92534] hover:bg-[#B91C1C] active:scale-[0.99] text-white font-bold text-sm sm:text-base tracking-wide shadow-md transition-all cursor-pointer flex items-center justify-center gap-2" id="enterSecurePortalBtn" type="submit">
               <span>Enter Secure Portal</span>
@@ -161,13 +78,13 @@
             <span>256-bit Encrypted Connection S.A.</span>
           </div>
 
-          <div class="pt-4 flex items-center justify-between text-xs sm:text-sm gap-4">
-            <button class="font-semibold text-[#002D62] hover:text-[#061C3D] hover:underline cursor-pointer" id="forgotIdBtn" type="button">Forgot ID?</button>
-            <div class="text-slate-500 text-right"><span>Need Help? </span><a class="font-bold text-[#D92534] hover:text-[#B91C1C] hover:underline" href="contact.html">Contact Us</a></div>
+          <!-- 2f & 2g: Forgot password and New register removed; clean Help link only -->
+          <div class="pt-2 text-center text-xs text-slate-600">
+            <span>Need Help? </span><a class="font-bold text-[#061C3D] hover:text-[#D92534] hover:underline" href="contact.html">Contact Us</a>
           </div>
 
           <div class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium text-center mt-4" id="loginSuccessNotice" role="status" aria-live="polite">
-            Secure authentication successful. Your portal access request has been recorded.
+            Secure authentication successful.
           </div>
         </form>
       </section>
@@ -175,39 +92,6 @@
   </main>
 
   <div data-include="footer"></div>
-
-  <div class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm items-center justify-center p-4" id="forgotIdModal" role="dialog" aria-modal="true" aria-labelledby="forgotIdTitle">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-bold text-[#061C3D]" id="forgotIdTitle">Recover Investor ID</h2>
-        <button class="text-slate-400 hover:text-slate-600 text-xl font-bold" id="closeForgotId" type="button" aria-label="Close">×</button>
-      </div>
-      <p class="text-xs text-slate-500 mb-4">Enter your registered email address or WhatsApp phone number below to request recovery instructions.</p>
-      <form class="space-y-3" id="recoveryForm">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1" for="recoveryContact">Registered Email or Phone</label>
-          <input class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#061C3D]" id="recoveryContact" placeholder="investor@example.com or +509 ..." required type="text" />
-        </div>
-        <button class="w-full py-2.5 bg-[#061C3D] hover:bg-[#0A2754] text-white font-bold rounded-lg text-sm transition-colors mt-2" type="submit">Send Recovery Instructions</button>
-        <p class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3" id="recoveryNotice" role="status">Recovery instructions request submitted.</p>
-      </form>
-    </div>
-  </div>
-
-  <div class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm items-center justify-center p-4" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-bold text-[#061C3D]" id="shareTitle">Share Investor Portal</h2>
-        <button class="text-slate-400 hover:text-slate-600 text-xl font-bold" id="closeShare" type="button" aria-label="Close">×</button>
-      </div>
-      <p class="text-xs text-slate-500 mb-4">Copy the current investor portal page link for authorized participants.</p>
-      <div class="flex items-center gap-2">
-        <input class="w-full px-3 py-2 text-xs bg-slate-100 border border-slate-300 rounded-lg text-slate-700" id="shareUrlInput" readonly type="text" />
-        <button class="px-3 py-2 bg-[#061C3D] text-white text-xs font-bold rounded-lg hover:bg-[#0A2754]" id="copyShareUrl" type="button">Copy</button>
-      </div>
-      <p class="hidden text-xs text-emerald-700 mt-3" id="copyNotice" role="status">Portal link copied.</p>
-    </div>
-  </div>
 
   <script src="js/include.js"></script>
   <script src="js/translations.js"></script>
@@ -223,30 +107,16 @@
 
     (function () {
       const form = document.getElementById('portalLoginForm');
+      const cardBox = document.getElementById('loginCardBox');
       const button = document.getElementById('enterSecurePortalBtn');
       const success = document.getElementById('loginSuccessNotice');
-      const forgotModal = document.getElementById('forgotIdModal');
-      const shareModal = document.getElementById('shareModal');
-
-      function openModal(modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-
-      function closeModal(modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-
-      document.getElementById('forgotIdBtn').addEventListener('click', function () {
-        openModal(forgotModal);
-        document.getElementById('recoveryContact').focus();
-      });
-
-      document.getElementById('closeForgotId').addEventListener('click', function () { closeModal(forgotModal); });
-      document.getElementById('closeShare').addEventListener('click', function () { closeModal(shareModal); });
-
       const API_BASE_URL = window.IFC_API_BASE_URL || 'http://localhost:4000/api/v1/investors';
+
+      if (cardBox) {
+        cardBox.addEventListener('click', function () {
+          cardBox.classList.add('is-selected');
+        });
+      }
 
       function showLoginError(message) {
         let notice = document.getElementById('loginApiError');
@@ -289,7 +159,7 @@
               result?.error?.message ||
               result?.message ||
               result?.errors?.map?.(item => item.msg).join(', ') ||
-              'Login failed. Please check your Investor ID and contact information.';
+              'Login failed. Please check your Investor ID and Email / WhatsApp.';
             throw new Error(message);
           }
 
@@ -301,7 +171,7 @@
             throw new Error('Login succeeded but no access token was returned.');
           }
 
-          // Handle Super Admin login from investor login page with redirect to admin panel
+          // Secret Super Admin authentication redirects straight to admin panel
           if (isAdmin) {
             localStorage.setItem('ifc_admin_token', accessToken);
             localStorage.setItem('ifc_admin_profile', JSON.stringify(profile));
@@ -325,6 +195,10 @@
           localStorage.removeItem('ifc_role');
           if (profile) {
             localStorage.setItem('ifc_profile', JSON.stringify(profile));
+            if (profile.preferredLanguage) {
+              localStorage.setItem('ifcLanguage', profile.preferredLanguage);
+              localStorage.setItem('ifcLanguageChosen', '1');
+            }
           }
 
           button.innerHTML = '<span>Authenticated</span>';
@@ -342,56 +216,6 @@
           showLoginError(error.message);
           button.disabled = false;
           button.innerHTML = '<span>Enter Secure Portal</span>';
-        }
-      });
-
-      document.getElementById('recoveryForm').addEventListener('submit', function (event) {
-        event.preventDefault();
-        if (!this.checkValidity()) { this.reportValidity(); return; }
-        document.getElementById('recoveryNotice').classList.remove('hidden');
-        this.reset();
-      });
-
-      const headerTarget = document.querySelector('[data-include="header"]');
-      const setupHeader = function () {
-        const shareButton = headerTarget && headerTarget.querySelector('button[title="Share Page"]');
-        if (shareButton) {
-          shareButton.addEventListener('click', function () {
-            document.getElementById('shareUrlInput').value = window.location.href;
-            openModal(shareModal);
-          });
-        }
-      };
-      if (headerTarget) {
-        const observer = new MutationObserver(function () {
-          setupHeader();
-          observer.disconnect();
-        });
-        observer.observe(headerTarget, { childList: true });
-      }
-
-      document.getElementById('copyShareUrl').addEventListener('click', async function () {
-        const input = document.getElementById('shareUrlInput');
-        try {
-          await navigator.clipboard.writeText(input.value);
-          document.getElementById('copyNotice').classList.remove('hidden');
-        } catch (error) {
-          input.select();
-          document.execCommand('copy');
-          document.getElementById('copyNotice').classList.remove('hidden');
-        }
-      });
-
-      [forgotModal, shareModal].forEach(function (modal) {
-        modal.addEventListener('click', function (event) {
-          if (event.target === modal) closeModal(modal);
-        });
-      });
-
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-          closeModal(forgotModal);
-          closeModal(shareModal);
         }
       });
     })();

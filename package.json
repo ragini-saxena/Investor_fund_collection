@@ -1,0 +1,16 @@
+{
+  "name": "investment-funds-collection",
+  "version": "1.0.0",
+  "description": "Full-stack portal for Investment Funds Collection S.A.",
+  "main": "backend/server.js",
+  "type": "module",
+  "scripts": {
+    "install-backend": "npm install --prefix backend",
+    "build": "npm install --prefix backend",
+    "start": "node backend/server.js",
+    "migrate": "node backend/src/db/migrate.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

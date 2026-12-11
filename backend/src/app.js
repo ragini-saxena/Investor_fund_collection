@@ -15,6 +15,10 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(rootPath));
 
+app.get("/", (req, res) => {
+  res.sendFile(path.join(rootPath, "home.html"));
+});
+
 
 app.use("/health", (req, res) => {
   res.status(200).json({

@@ -39,6 +39,19 @@ export const getMe = async (req, res, next) => {
     }
 };
 
+export const updateMe = async (req, res, next) => {
+    try {
+        const result = await investorService.updateMyProfile(req.investor.investorId, req.body);
+
+        return res.status(200).json({
+            success: true,
+            data: result
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
 export const getDashboard = async (req, res, next) => {
     try {
         const result = await investorService.getInvestorDashboard(req.investor.investorId);
@@ -174,6 +187,81 @@ export const getAdminInvestorDetails = async (req, res, next) => {
     try {
         const investorId = req.params.id;
         const result = await investorService.getAdminInvestorById(investorId);
+        return res.status(200).json({ success: true, data: result });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const submitContactInquiry = async (req, res, next) => {
+    try {
+        const result = await investorService.submitContactInquiry(req.body);
+        return res.status(201).json({ success: true, data: result });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const getAdminMessages = async (req, res, next) => {
+    try {
+        const channel = req.query.channel || "all";
+        const result = await investorService.getAdminMessages(channel);
+        return res.status(200).json({ success: true, data: result });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const getAdminContactHistory = async (req, res, next) => {
+    try {
+        const { investorId, senderContact } = req.query;
+        const result = await investorService.getAdminContactHistory({ investorId, senderContact });
+        return res.status(200).json({ success: true, data: result });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const sendAdminMessage = async (req, res, next) => {
+    try {
+        const result = await investorService.sendAdminMessage(req.body);
+        return res.status(201).json({ success: true, data: result });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const markAdminMessageRead = async (req, res, next) => {
+    try {
+        const result = await investorService.markAdminMessageRead(req.params.id);
+        return res.status(200).json({ success: true, data: result });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const getAdminTemplates = async (req, res, next) => {
+    try {
+        const result = await investorService.getAdminTemplates();
+        return res.status(200).json({ success: true, data: result });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const saveAdminTemplate = async (req, res, next) => {
+    try {
+        const id = req.params.id || req.body.id;
+        const result = await investorService.saveAdminTemplate({ ...req.body, id });
+        return res.status(id ? 200 : 201).json({ success: true, data: result });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const deleteAdminTemplate = async (req, res, next) => {
+    try {
+        const result = await investorService.removeAdminTemplate(req.params.id);
         return res.status(200).json({ success: true, data: result });
     } catch (error) {
         next(error);

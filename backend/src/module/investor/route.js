@@ -29,6 +29,17 @@ router.get(
     investorController.getMe
 );
 
+router.patch(
+    "/me",
+    requireAuth,
+    investorController.updateMe
+);
+
+router.post(
+    "/contact",
+    investorController.submitContactInquiry
+);
+
 router.get(
     "/dashboard",
     requireAuth,
@@ -119,6 +130,19 @@ router.patch(
     "/investments/:id/status",
     investorController.updateInvestmentStatus
 );
+
+// ────────────────────────────────────────────────────────────────
+// Admin Messaging (Email / WhatsApp + Communication History) & Templates
+// ────────────────────────────────────────────────────────────────
+router.get("/admin/messages", investorController.getAdminMessages);
+router.get("/admin/messages/history", investorController.getAdminContactHistory);
+router.post("/admin/messages", investorController.sendAdminMessage);
+router.patch("/admin/messages/:id/read", investorController.markAdminMessageRead);
+
+router.get("/admin/templates", investorController.getAdminTemplates);
+router.post("/admin/templates", investorController.saveAdminTemplate);
+router.put("/admin/templates/:id", investorController.saveAdminTemplate);
+router.delete("/admin/templates/:id", investorController.deleteAdminTemplate);
 
 export default router;
 

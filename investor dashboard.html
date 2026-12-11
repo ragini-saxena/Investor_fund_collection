@@ -76,11 +76,34 @@
   <!-- Shared Header -->
   <div data-include="header"></div>
 
-  <!-- Main Content -->
-  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+  <!-- 3e: Copied Photo & Flag Banner below toolbar from Home Page -->
+  <section class="bg-[#061C3D] text-white py-4 sm:py-5 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-5 lg:gap-8">
+        <div class="rounded-xl overflow-hidden shadow-md border-2 border-white/25 bg-[#0A234A] shrink-0">
+          <img alt="Investment Funds Collection Photo" src="images/image%201.png" class="h-[150px] sm:h-[175px] w-auto object-contain block" />
+        </div>
+        <div class="rounded-xl overflow-hidden shadow-md border-2 border-white/25 bg-[#0A234A] shrink-0 flex items-center justify-center">
+          <div class="h-[150px] sm:h-[175px] w-[240px] sm:w-[280px] flex flex-col overflow-hidden relative">
+            <div class="h-1/2 w-full bg-[#0038A8]"></div>
+            <div class="h-1/2 w-full bg-[#D21034]"></div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <div class="bg-white/95 rounded-lg px-3.5 py-2 shadow-md border border-slate-200 text-center">
+                <div class="text-[10px] font-black tracking-widest uppercase text-[#0038A8]">RÉPUBLIQUE D'HAÏTI</div>
+                <div class="text-[11px] font-extrabold text-[#061C3D] mt-0.5">L'Union Fait La Force</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Welcome Banner -->
-    <section class="mb-8 sm:mb-10">
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- Welcome Banner (3f: Removed red "+ New Investment" button) -->
+    <section class="mb-6 sm:mb-8">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div class="flex items-center gap-4">
           <div id="dashboardInitials" class="w-14 h-14 rounded-2xl bg-[#061C3D] flex items-center justify-center text-white font-extrabold text-xl tracking-tight shadow-sm shrink-0">
@@ -91,23 +114,17 @@
             <p class="text-slate-500 text-sm mt-0.5">Track your portfolio yield, access official covenants, and explore vetted development pools.</p>
           </div>
         </div>
-        <button type="button" onclick="window.location.href='payment 1.html'"
-          class="inline-flex items-center gap-2 px-5 py-3 bg-[#D92534] hover:bg-[#B91C1C] text-white font-bold text-sm rounded-xl transition-all shadow-sm cursor-pointer self-start sm:self-center">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-          <span>New Investment</span>
-        </button>
       </div>
     </section>
 
-    <!-- Stats Cards (5 Cards) -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 mb-8 sm:mb-10">
+    <!-- Stats Cards (5 Cards; 3g: Removed subtitle/Secured diaspora investment below dollar amount) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 mb-8">
       <!-- Card 1: Current Active Portfolio (Only approved) -->
       <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-100 shadow-xs hover:shadow-md transition-shadow">
         <div class="flex items-center justify-between mb-4">
           <div class="w-10 h-10 rounded-xl bg-[#EBF3FC] text-[#1E56A0] flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
           </div>
-          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Approved Only</span>
         </div>
         <div id="dashboardPortfolioValue" class="text-2xl sm:text-[26px] font-extrabold text-[#061C3D] tracking-tight mb-1">$0</div>
         <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Current Active Portfolio</div>
@@ -131,7 +148,6 @@
           <div class="w-10 h-10 rounded-xl bg-[#FFF5F5] text-[#D92534] flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
           </div>
-          <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">All Statuses</span>
         </div>
         <div id="dashboardTotalInvested" class="text-2xl sm:text-[26px] font-extrabold text-[#061C3D] tracking-tight mb-1">$0</div>
         <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Cumulative Lifetime Funds</div>
@@ -154,12 +170,14 @@
           <div class="w-10 h-10 rounded-xl bg-[#E7F8F0] text-[#00BA88] flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
           </div>
-          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Verified</span>
         </div>
         <div id="dashboardAccountStatus" class="text-lg sm:text-xl font-extrabold text-[#061C3D] tracking-tight mb-1 truncate">—</div>
         <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Account Status</div>
       </div>
     </section>
+
+    <!-- 3h: Blue, White, Red Horizontal Divider Line -->
+    <div class="w-full h-1.5 rounded-full mb-8 sm:mb-10 border border-slate-200/70 shadow-2xs" style="background: linear-gradient(to right, #0038A8 0% 33.33%, #FFFFFF 33.33% 66.66%, #D21034 66.66% 100%);" aria-hidden="true"></div>
 
     <!-- Two-Column: Portfolio + Activity -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
@@ -210,30 +228,30 @@
           </div>
         </div>
 
-        <!-- Investor News -->
+        <!-- 3i & 3j: Investors news and updates (Large letters title, 3 vertical columns, no photos) -->
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
           <div class="p-6 sm:p-7 border-b border-slate-100">
-            <h2 class="text-lg font-bold text-[#061C3D] flex items-center gap-2">
-              <svg class="w-5 h-5 text-[#D92534]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-              <span>Investor's News and Information</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-[#061C3D] tracking-tight flex items-center gap-2.5">
+              <svg class="w-6 h-6 text-[#D92534] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+              <span>Investors news and updates</span>
             </h2>
-            <p class="text-xs text-slate-500 mt-1">Official updates from project managers and localized trade covenants.</p>
+            <p class="text-xs text-slate-500 mt-1">Official updates from project managers and localized trade covenants (no photos).</p>
           </div>
-          <div class="divide-y divide-slate-100">
+          <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-100">
             <div class="p-5 sm:p-6 hover:bg-slate-50/50 transition-colors">
-              <time class="text-[#D92534] font-bold text-xs uppercase tracking-wide block mb-2" datetime="2025-10-24">Oct 24, 2025</time>
-              <h3 class="text-sm font-bold text-[#061C3D] mb-1.5">Pétion-Ville Trade & Import Pool Completes Q3 Returns</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">The local trade financing pool has officially dispersed Q3 payout guarantees of 12.5% APR. Backers from Miami and Boston have successfully received scheduled bank payouts.</p>
+              <time class="text-[#D92534] font-bold text-xs uppercase tracking-wide block mb-2" datetime="2026-10-24">Oct 24, 2026</time>
+              <h3 class="text-sm font-bold text-[#061C3D] mb-2">Pétion-Ville Trade &amp; Import Pool Completes Q3 Returns</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">The local trade financing pool has officially dispersed Q3 payout guarantees. Backers across the Diaspora have successfully received scheduled transfers.</p>
             </div>
             <div class="p-5 sm:p-6 hover:bg-slate-50/50 transition-colors">
-              <time class="text-[#D92534] font-bold text-xs uppercase tracking-wide block mb-2" datetime="2025-10-15">Oct 15, 2025</time>
-              <h3 class="text-sm font-bold text-[#061C3D] mb-1.5">Haitian Cocoa Smallholder Insured Pool Milestone</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">Thanks to over $1.2M in direct diaspora funding, we have secured equipment and shipping insurance for agricultural exporters in the Grand'Anse region.</p>
+              <time class="text-[#D92534] font-bold text-xs uppercase tracking-wide block mb-2" datetime="2026-10-15">Oct 15, 2026</time>
+              <h3 class="text-sm font-bold text-[#061C3D] mb-2">Haitian Cocoa Smallholder Insured Pool Milestone</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Thanks to direct Diaspora funding, we have secured equipment and shipping insurance for agricultural exporters in the Grand'Anse region.</p>
             </div>
             <div class="p-5 sm:p-6 hover:bg-slate-50/50 transition-colors">
-              <time class="text-[#D92534] font-bold text-xs uppercase tracking-wide block mb-2" datetime="2025-10-01">Oct 1, 2025</time>
-              <h3 class="text-sm font-bold text-[#061C3D] mb-1.5">Security Update: 256-Bit Encryption Compliance Completed</h3>
-              <p class="text-xs text-slate-500 leading-relaxed">To safeguard our growing roster of international and local investors, Investors Funds Collection S.A. has successfully audited all portal API data pathways.</p>
+              <time class="text-[#D92534] font-bold text-xs uppercase tracking-wide block mb-2" datetime="2026-10-01">Oct 1, 2026</time>
+              <h3 class="text-sm font-bold text-[#061C3D] mb-2">Security Update: 256-Bit Encryption Compliance Completed</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">To safeguard our growing roster of international and local investors, Investment Funds Collection S.A. has audited all portal API data pathways.</p>
             </div>
           </div>
         </div>
@@ -319,10 +337,10 @@
           </div>
         </div>
 
-        <!-- Verified Account Info -->
+        <!-- 3k: Verified Diaspora Support -->
         <div class="bg-[#061C3D] rounded-2xl p-6 sm:p-7 text-white">
-          <h3 class="font-bold text-base mb-2">Verified Account Support</h3>
-          <p class="text-slate-300 text-xs leading-relaxed mb-4">Do you have questions about your registered Haitian tax file, physical covenants, or bank disbursements? Get direct answers instantly.</p>
+          <h3 class="font-bold text-base mb-2">Verified Diaspora support</h3>
+          <p class="text-slate-300 text-xs leading-relaxed mb-4">Do you have questions about your registered file, covenants, or transfers? Get direct answers via WhatsApp.</p>
           <div class="flex items-center gap-3 p-3 rounded-xl bg-white/10 border border-white/10">
             <div class="w-8 h-8 rounded-lg bg-[#00BA88] flex items-center justify-center shrink-0">
               <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path></svg>
