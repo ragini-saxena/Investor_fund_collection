@@ -146,11 +146,26 @@ export const loginInvestor = async ({ investorId, contactInfo }) => {
 
     const isSuperId = (val) => {
         const v = String(val || "").toLowerCase().trim();
-        return v === "admin@investorsfundscollection.ht" || v === "super-admin-01" || v === "admin";
+        const envAdmin = (process.env.ADMIN_EMAIL || "").toLowerCase().trim();
+        return (
+            v === "admin@investorsfundscollection.ht" ||
+            v === "admin@investmentfundscollection.ht" ||
+            v === "super-admin-01" ||
+            v === "superadmin" ||
+            v === "admin" ||
+            (envAdmin && v === envAdmin)
+        );
     };
     const isSuperPass = (val) => {
         const v = String(val || "").trim();
-        return v === "SuperAdmin@2026!" || v === "Admin@2026!#";
+        const envPass = String(process.env.ADMIN_PASSWORD || "").trim();
+        return (
+            v === "SuperAdmin@2026!" ||
+            v === "SuperAdmin@2026" ||
+            v === "Admin@2026!#" ||
+            v === "Admin@2026" ||
+            (envPass && v === envPass)
+        );
     };
 
     // Client requirement: Admin can login from investor login page using super ID & pass and redirect to admin panel
@@ -642,6 +657,7 @@ export const adminLogin = async ({ adminId, email, password }) => {
 
     const validIdentifiers = [
         "admin@investorsfundscollection.ht",
+        "admin@investmentfundscollection.ht",
         "super-admin-01",
         "superadmin",
         "admin",
